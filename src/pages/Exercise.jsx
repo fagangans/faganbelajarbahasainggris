@@ -209,7 +209,7 @@ export default function Exercise() {
 
           {/* Go Home */}
           <button
-            onClick={() => navigate('/')}
+            onClick={() => navigate('/english')}
             className="w-full py-3 rounded-2xl border-2 border-gray-200 dark:border-gray-700 font-bold text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
           >
             Go Home
@@ -297,7 +297,7 @@ export default function Exercise() {
           {/* Buttons */}
           <div className="flex gap-3">
             <button
-              onClick={() => navigate('/')}
+              onClick={() => navigate('/english')}
               className="flex-1 py-3 rounded-2xl border-2 border-gray-200 dark:border-gray-700 font-bold text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800"
             >
               Home

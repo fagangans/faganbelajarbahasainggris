@@ -2,8 +2,9 @@ import { NavLink } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
 const navItems = [
-  { to: '/', icon: '🏠', label: 'Home' },
-  { to: '/lessons', icon: '📚', label: 'Lessons' },
+  { to: '/', icon: '🏠', label: 'Beranda' },
+  { to: '/english', icon: '📚', label: 'English' },
+  { to: '/osn', icon: '📐', label: 'OSN' },
   { to: '/leaderboard', icon: '🏆', label: 'Leaders' },
   { to: '/profile', icon: '👤', label: 'Profile' },
 ];
@@ -18,9 +19,9 @@ export default function BottomNav() {
             to={to}
             end={to === '/'}
             className={({ isActive }) =>
-              `flex flex-col items-center gap-0.5 py-2 px-4 rounded-xl transition-all ${
+              `flex flex-col items-center gap-0.5 py-2 px-1 rounded-xl transition-all ${
                 isActive
-                  ? 'text-green-500 dark:text-green-400'
+                  ? 'text-blue-800 dark:text-green-400'
                   : 'text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300'
               }`
             }

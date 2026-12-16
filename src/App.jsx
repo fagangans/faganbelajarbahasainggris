@@ -1,3 +1,4 @@
+import Studio from "./Studio";
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { useEffect } from 'react';
@@ -16,7 +17,7 @@ function AppContent() {
 
   useEffect(() => {
     init();
-  }, []);
+  }, [init]);
 
   const hideNav = location.pathname.startsWith('/exercise') || location.pathname.startsWith('/lesson');
 
@@ -25,7 +26,9 @@ function AppContent() {
       <div className="bg-gray-50 dark:bg-gray-950 min-h-screen">
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<Studio />} />
+            <Route path="/osn" element={<Studio math />} />
+            <Route path="/english" element={<Home />} />
             <Route path="/lessons" element={<Lessons />} />
             <Route path="/lesson/:id" element={<Lesson />} />
             <Route path="/exercise/:id/:mode" element={<Exercise />} />

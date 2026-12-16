@@ -27,9 +27,9 @@ export default function Home() {
           <div className="max-w-lg mx-auto px-4 h-14 flex items-center justify-between gap-3">
             {/* Logo */}
             <div className="flex items-center gap-2">
-              <span className="text-2xl">🦉</span>
+              <a href="/lessons" aria-label="Daftar unit" className="text-xl">☰</a>
               <span className="text-lg font-extrabold text-green-500 dark:text-green-400 tracking-tight">
-                GrammarQuest
+                English
               </span>
             </div>
 
