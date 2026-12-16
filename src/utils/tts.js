@@ -1,5 +1,3 @@
-let currentUtterance = null;
-
 export function speak(text, onEnd) {
   if (!('speechSynthesis' in window)) {
     console.warn('TTS not supported — showing text only');
@@ -16,7 +14,6 @@ export function speak(text, onEnd) {
   utter.volume = 1;
 
   if (onEnd) utter.onend = onEnd;
-  currentUtterance = utter;
   window.speechSynthesis.speak(utter);
 }
 
@@ -24,7 +21,6 @@ export function stopSpeaking() {
   if ('speechSynthesis' in window) {
     window.speechSynthesis.cancel();
   }
-  currentUtterance = null;
 }
 
 export function isTTSSupported() {

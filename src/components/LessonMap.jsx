@@ -1,5 +1,4 @@
 import { useEffect, useRef, useCallback, memo } from 'react';
-import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import LessonNode from './LessonNode';
 import SectionBanner from './SectionBanner';
@@ -92,7 +91,6 @@ export default function LessonMap() {
         {nodePositions.map((pos, i) => {
           if (i === 0) return null;
           const prev = nodePositions[i - 1];
-          const isUnlocked = unlockedUnits.includes(pos.unit.id);
           const prevCompleted = completedUnits.includes(prev.unit.id);
           return (
             <ConnectorLine
@@ -106,7 +104,7 @@ export default function LessonMap() {
         })}
 
         {/* Section banners and nodes */}
-        {nodePositions.map((pos, i) => {
+        {nodePositions.map((pos) => {
           const section = sectionMap[pos.unit.id];
           const isFirstInSection = section && !renderedSections.has(section.id);
           if (isFirstInSection) renderedSections.add(section.id);

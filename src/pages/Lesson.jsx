@@ -3,7 +3,6 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { speak, stopSpeaking, isTTSSupported } from '../utils/tts';
 import { getAllUnits } from '../data/index';
-import useGameStore from '../store/useGameStore';
 
 const ACTIVITY_TYPES = [
   { key: 'study', label: 'Study', icon: '📖' },

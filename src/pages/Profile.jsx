@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import useGameStore from '../store/useGameStore';
-import { ACHIEVEMENTS, SECTION_DEFS } from '../utils/progress';
+import { ACHIEVEMENTS } from '../utils/progress';
 import { useAuth } from '../hooks/useAuth';
 import BackButton from '../components/BackButton';
 
@@ -28,6 +28,16 @@ export default function Profile() {
   const [editing, setEditing] = useState(false);
   const [nameInput, setNameInput] = useState(username);
   const [showReset, setShowReset] = useState(false);
+  const [logoutError, setLogoutError] = useState('');
+  async function logout() {
+    setLogoutError('');
+    try {
+      const { error } = await signOut();
+      if (error) throw error;
+    } catch {
+      setLogoutError('Belum berhasil keluar. Coba lagi.');
+    }
+  }
   const [showLogout, setShowLogout] = useState(false);
 
   const level = getLevel();
@@ -178,7 +188,8 @@ export default function Profile() {
                 {showLogout ? (
                   <div className="flex gap-2">
                     <button onClick={() => setShowLogout(false)} className="text-xs px-3 py-1 rounded-lg border border-gray-200 dark:border-gray-600 text-gray-500">Batal</button>
-                    <button onClick={signOut} className="text-xs px-3 py-1 rounded-lg bg-red-500 text-white font-bold">Logout</button>
+                    {logoutError && <p role="alert">{logoutError}</p>}
+                    <button onClick={logout} className="text-xs px-3 py-1 rounded-lg bg-red-500 text-white font-bold">Logout</button>
                   </div>
                 ) : (
                   <button onClick={() => setShowLogout(true)} className="text-sm text-red-400 font-semibold hover:text-red-500">Logout</button>

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useEffectEvent, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import ExerciseCard from '../components/ExerciseCard';
@@ -43,6 +43,7 @@ export default function Exercise() {
   const [showConfetti, setShowConfetti] = useState(false);
   const [result, setResult] = useState(null);
   const [timeLeft, setTimeLeft] = useState(mode === 'challenge' ? 30 : null);
+  const [answered, setAnswered] = useState(false);
   const [recoveryModalOpen, setRecoveryModalOpen] = useState(false);
   const { loseHeart, hearts, maxHearts, gainHeart, spendGems, refillAllHearts, completeUnit, updateStreak, addXP, addGems, gems } = useGameStore();
 
@@ -70,31 +71,28 @@ export default function Exercise() {
     purchasingRef.current = false;
   }
 
-  useEffect(() => {
-    if (mode === 'challenge' && !done && !recoveryModalOpen) {
-      timerRef.current = setInterval(() => {
-        setTimeLeft(t => {
-          if (t <= 1) {
-            clearInterval(timerRef.current);
-            handleTimeOut();
-            return 0;
-          }
-          return t - 1;
-        });
-      }, 1000);
-    }
-    return () => clearInterval(timerRef.current);
-  }, [qIndex, done, mode, recoveryModalOpen]);
-
-  function handleTimeOut() {
-    setWrong(w => w + 1);
+  const handleTimeOut = useEffectEvent(() => {
+    setWrong((value) => value + 1);
     loseHeart();
-    const q = questions[qIndex];
-    setMistakes(m => [...m, { question: q, userAnswer: 'Time out!' }]);
+    setMistakes((items) => [...items, { question: questions[qIndex], userAnswer: 'Time out!' }]);
     next();
-  }
+  });
+
+  useEffect(() => {
+    if (mode !== 'challenge' || done || answered || hearts <= 0 || recoveryModalOpen) return;
+    timerRef.current = setInterval(() => setTimeLeft((value) => Math.max(0, value - 1)), 1000);
+    return () => clearInterval(timerRef.current);
+  }, [qIndex, done, mode, answered, hearts, recoveryModalOpen]);
+
+  useEffect(() => {
+    if (mode === 'challenge' && !done && !answered && hearts > 0 && !recoveryModalOpen && timeLeft === 0) {
+      const timeout = setTimeout(() => handleTimeOut(), 0);
+      return () => clearTimeout(timeout);
+    }
+  }, [timeLeft, mode, done, answered, hearts, recoveryModalOpen]);
 
   function handleCorrect() {
+    setAnswered(true);
     setCorrect(c => c + 1);
     addXP(10);
     addGems(2);
@@ -104,18 +102,20 @@ export default function Exercise() {
     }
   }
 
-  function handleWrong() {
+  function handleWrong(userAnswer) {
+    setAnswered(true);
     setWrong(w => w + 1);
     loseHeart();
     const q = questions[qIndex];
-    setMistakes(m => [...m, { question: q, userAnswer: '' }]);
+    setMistakes(m => [...m, { question: q, userAnswer }]);
   }
 
   function next() {
     const nextIdx = qIndex + 1;
-    if (nextIdx >= questions.length || hearts <= 0) {
-      finish(correct + (qIndex === questions.length - 1 ? (correct < questions.length ? 0 : 1) : 0));
+    if (nextIdx >= questions.length) {
+      finish(correct);
     } else {
+      setAnswered(false);
       setQIndex(nextIdx);
       if (mode === 'challenge') setTimeLeft(30);
     }
@@ -146,7 +146,7 @@ export default function Exercise() {
 
   const progress = ((qIndex) / questions.length) * 100;
 
-  if (hearts <= 0 && !done) {
+  if (hearts <= 0 && !done && !answered) {
     const canBuyOne = gems >= HEART_COST && hearts < maxHearts;
     const canRefill = gems >= REFILL_COST && hearts < maxHearts;
 
@@ -355,7 +355,7 @@ export default function Exercise() {
         <div className="px-4 py-4 pb-24">
           <AnimatePresence mode="wait">
             <ExerciseCard
-              key={q.id}
+              key={qIndex}
               question={q}
               onNext={next}
               onCorrect={handleCorrect}

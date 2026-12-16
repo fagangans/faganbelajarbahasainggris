@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import DragDropQuestion from './DragDropQuestion';
 import { playCorrect, playWrong } from '../utils/audio';
@@ -8,7 +8,7 @@ function normalizeAnswer(str) {
   return str.toLowerCase().replace(/[.,!?;:'"]/g, '').trim().replace(/\s+/g, ' ');
 }
 
-export default function ExerciseCard({ question, onNext, onCorrect, onWrong, showHint, onHintUsed, questionNumber, totalQuestions }) {
+export default function ExerciseCard({ question, onNext, onCorrect, onWrong, onHintUsed, questionNumber, totalQuestions }) {
   const [selected, setSelected] = useState(null);
   const [inputVal, setInputVal] = useState('');
   const [submitted, setSubmitted] = useState(false);
@@ -18,18 +18,14 @@ export default function ExerciseCard({ question, onNext, onCorrect, onWrong, sho
   const { spendGem } = useGameStore();
 
   useEffect(() => {
-    setSelected(null);
-    setInputVal('');
-    setSubmitted(false);
-    setIsCorrect(false);
-    setHintVisible(false);
     if (question.type === 'fill_blank') inputRef.current?.focus();
   }, [question]);
 
   useEffect(() => {
     function handleKey(e) {
+      if (e.repeat || e.defaultPrevented || e.target.closest?.("button, [role=button]")) return;
       if (submitted) {
-        if (e.key === 'Enter') onNext();
+        if (e.key === 'Enter') { e.preventDefault(); onNext(); }
         return;
       }
       if (question.type === 'multiple_choice' || question.type === 'error_correction') {
@@ -45,7 +41,7 @@ export default function ExerciseCard({ question, onNext, onCorrect, onWrong, sho
     }
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [question, selected, submitted, inputVal, onNext]);
+  });
 
   function handleSelect(option) {
     if (submitted) return;
@@ -67,7 +63,7 @@ export default function ExerciseCard({ question, onNext, onCorrect, onWrong, sho
       onCorrect?.();
     } else {
       playWrong();
-      onWrong?.();
+      onWrong?.(answer);
     }
   }
 

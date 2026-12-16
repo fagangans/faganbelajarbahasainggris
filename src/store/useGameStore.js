@@ -111,7 +111,7 @@ const useGameStore = create(
         const level = getLevel(xp);
         const current = LEVEL_THRESHOLDS[level - 1] ?? 0;
         const next = LEVEL_THRESHOLDS[level] ?? LEVEL_THRESHOLDS[LEVEL_THRESHOLDS.length - 1];
-        return Math.round(((xp - current) / (next - current)) * 100);
+        return next === current ? 100 : Math.round(((xp - current) / (next - current)) * 100);
       },
 
       // Actions
@@ -319,11 +319,9 @@ const useGameStore = create(
     {
       name: 'grammarquest-store',
       version: 1,
-      partialize: (state) => {
-        // eslint-disable-next-line no-unused-vars
-        const { _userId, ...rest } = state;
-        return rest;
-      },
+      partialize: (state) => Object.fromEntries(
+        [...Object.keys(DEFAULT_GAME_STATE), '_userId'].map((key) => [key, state[key]])
+      ),
     }
   )
 );

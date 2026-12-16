@@ -17,9 +17,9 @@ export default function Leaderboard() {
 
   const load = useCallback(async () => {
     try {
-      setError(null);
       const data = await fetchLeaderboard(50);
       setPlayers(data);
+      setError(null);
     } catch (e) {
       console.error('Leaderboard fetch error:', e);
       setError('Could not load leaderboard. Please try again.');
@@ -28,15 +28,13 @@ export default function Leaderboard() {
     }
   }, []);
 
-  // Initial load
   useEffect(() => {
-    load();
-  }, [load]);
-
-  // Realtime subscription
-  useEffect(() => {
-    const unsubscribe = subscribeToLeaderboard(() => load());
-    return unsubscribe;
+    const timer = setTimeout(load, 0);
+    const unsubscribe = subscribeToLeaderboard(load);
+    return () => {
+      clearTimeout(timer);
+      unsubscribe();
+    };
   }, [load]);
 
   // Refetch when tab becomes visible again

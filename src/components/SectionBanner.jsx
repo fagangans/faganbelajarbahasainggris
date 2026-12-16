@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { getSectionProgress } from '../utils/progress';
 import useGameStore from '../store/useGameStore';
 
-export default function SectionBanner({ section, isActive, isLocked }) {
+export default function SectionBanner({ section, isLocked }) {
   const { completedUnits } = useGameStore();
   const progress = getSectionProgress(section.id, completedUnits);
 

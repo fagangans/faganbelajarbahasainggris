@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import LessonMap from '../components/LessonMap';
-import Hearts from '../components/Hearts';
 import useGameStore from '../store/useGameStore';
 
 export default function Home() {
@@ -9,7 +8,7 @@ export default function Home() {
 
   useEffect(() => {
     init();
-  }, []);
+  }, [init]);
 
   const level = getLevel();
   const levelPct = getLevelProgress();
