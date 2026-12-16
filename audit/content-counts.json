@@ -1,0 +1,47 @@
+{
+  "english": {
+    "units": 145,
+    "questions": 1450,
+    "cards": 426,
+    "listenSentences": 723,
+    "rules": 145,
+    "mistakes": 189,
+    "questionTypes": {
+      "multiple_choice": 437,
+      "fill_blank": 376,
+      "true_false": 291,
+      "drag_order": 241,
+      "error_correction": 105
+    },
+    "questionsMissingHint": 440,
+    "questionsMissingExplanation": 396,
+    "duplicatePrompts": 71
+  },
+  "bank": {
+    "aljabar": 125,
+    "bilangan": 125,
+    "geometri": 125,
+    "kombinatorika": 125
+  },
+  "perModule": {
+    "1": 27,
+    "2": 35,
+    "3": 34,
+    "4": 29,
+    "5": 25,
+    "6": 25,
+    "7": 25,
+    "8": 25,
+    "9": 25,
+    "10": 25,
+    "11": 25,
+    "12": 25,
+    "13": 25,
+    "14": 25,
+    "15": 30,
+    "16": 30,
+    "17": 32,
+    "18": 33
+  },
+  "newBank": 500
+}

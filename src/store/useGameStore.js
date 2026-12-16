@@ -111,7 +111,7 @@ const useGameStore = create(
         const level = getLevel(xp);
         const current = LEVEL_THRESHOLDS[level - 1] ?? 0;
         const next = LEVEL_THRESHOLDS[level] ?? LEVEL_THRESHOLDS[LEVEL_THRESHOLDS.length - 1];
-        return Math.round(((xp - current) / (next - current)) * 100);
+        return next === current ? 100 : Math.round(((xp - current) / (next - current)) * 100);
       },
 
       // Actions
@@ -216,12 +216,12 @@ const useGameStore = create(
         const xpEarned = score * 10 + (stars === 3 ? 50 : stars === 2 ? 20 : 0);
         const gemsEarned = score * 2 + (stars === 3 ? 10 : 0);
 
-        const newCompleted = completedUnits.includes(unitId)
+        const newCompleted = stars === 0 || completedUnits.includes(unitId)
           ? completedUnits
           : [...completedUnits, unitId];
 
         const nextId = unitId + 1;
-        const newUnlocked = unlockedUnits.includes(nextId)
+        const newUnlocked = stars === 0 || nextId > 145 || unlockedUnits.includes(nextId)
           ? unlockedUnits
           : [...unlockedUnits, nextId];
 
@@ -245,7 +245,7 @@ const useGameStore = create(
           unitStars: { ...unitStars, [unitId]: newStars },
           xp: xp + xpEarned,
           gems: gems + gemsEarned,
-          currentUnitId: nextId,
+          currentUnitId: stars > 0 ? Math.max(get().currentUnitId, Math.min(nextId, 145)) : get().currentUnitId,
         });
         scheduleSyncCloud(get(), get()._userId);
 
@@ -319,11 +319,9 @@ const useGameStore = create(
     {
       name: 'grammarquest-store',
       version: 1,
-      partialize: (state) => {
-        // eslint-disable-next-line no-unused-vars
-        const { _userId, ...rest } = state;
-        return rest;
-      },
+      partialize: (state) => Object.fromEntries(
+        [...Object.keys(DEFAULT_GAME_STATE), '_userId'].map((key) => [key, state[key]])
+      ),
     }
   )
 );

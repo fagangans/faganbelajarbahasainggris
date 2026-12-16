@@ -1,83 +1,51 @@
-import { useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import LessonMap from '../components/LessonMap';
-import Hearts from '../components/Hearts';
+import StudyOrnament from '../components/StudyOrnament';
+import GarudaCollage from '../components/GarudaCollage';
+import { getAllUnits, getUnitById } from '../data';
 import useGameStore from '../store/useGameStore';
 
 export default function Home() {
-  const { xp, gems, streak, hearts, darkMode, init, getLevel, getLevelProgress } = useGameStore();
-
-  useEffect(() => {
-    init();
-  }, []);
-
-  const level = getLevel();
-  const levelPct = getLevelProgress();
+  const { xp, gems, streak, hearts, maxHearts, currentUnitId, completedUnits, getLevel } = useGameStore();
+  const units = getAllUnits();
+  const currentUnit = getUnitById(currentUnitId) || units[0];
 
   return (
-    <div className={`min-h-screen ${darkMode ? 'dark' : ''}`}>
-      <div className="bg-gray-50 dark:bg-gray-950 min-h-screen">
-        {/* Top Bar */}
-        <motion.header
-          className="sticky top-0 z-30 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 shadow-sm"
-          initial={{ y: -60 }}
-          animate={{ y: 0 }}
-          transition={{ type: 'spring', stiffness: 200, damping: 25 }}
-        >
-          <div className="max-w-lg mx-auto px-4 h-14 flex items-center justify-between gap-3">
-            {/* Logo */}
-            <div className="flex items-center gap-2">
-              <span className="text-2xl">🦉</span>
-              <span className="text-lg font-extrabold text-green-500 dark:text-green-400 tracking-tight">
-                GrammarQuest
-              </span>
+    <main className="garuda-home garuda-english">
+      <section className="garuda-hero">
+        <div className="garuda-shell garuda-hero-layout">
+          <div className="garuda-intro">
+            <p className="garuda-kicker">Bahasa Inggris</p>
+            <h1>Ruang belajar<br />bahasa Inggris<span>.</span></h1>
+            <p>Lanjutkan dari unit terakhirmu. Baca contoh, pahami polanya, lalu uji dengan latihan singkat.</p>
+            <div className="garuda-actions">
+              <Link className="garuda-primary" to={`/lesson/${currentUnit.id}`} state={{ from: '/' }}>Lanjut belajar <span aria-hidden="true">→</span></Link>
+              <Link className="garuda-secondary" to="/lessons" state={{ from: '/' }}>Lihat semua unit</Link>
             </div>
-
-            {/* Stats */}
-            <div className="flex items-center gap-3">
-              {/* Streak */}
-              <div className="flex items-center gap-1 bg-orange-50 dark:bg-orange-900/20 px-2.5 py-1 rounded-full">
-                <span className="animate-flicker text-lg">🔥</span>
-                <span className="text-sm font-extrabold text-orange-500">{streak}</span>
-              </div>
-
-              {/* Gems */}
-              <div className="flex items-center gap-1 bg-blue-50 dark:bg-blue-900/20 px-2.5 py-1 rounded-full">
-                <span className="text-base">💎</span>
-                <span className="text-sm font-extrabold text-blue-500">{gems}</span>
-              </div>
-
-              {/* Hearts */}
-              <div className="flex items-center gap-0.5">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <span key={i} className={`text-sm ${i < hearts ? '' : 'grayscale opacity-30'}`}>
-                    ❤️
-                  </span>
-                ))}
-              </div>
-            </div>
+            <div className="garuda-current">Unit {currentUnit.id} <span aria-hidden="true">·</span> {currentUnit.title}</div>
           </div>
-
-          {/* XP Level bar */}
-          <div className="max-w-lg mx-auto px-4 pb-2 flex items-center gap-2">
-            <span className="text-xs font-bold text-purple-600 dark:text-purple-400 shrink-0">Lv.{level}</span>
-            <div className="flex-1 h-2 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
-              <motion.div
-                className="h-full bg-gradient-to-r from-purple-400 to-indigo-500 rounded-full"
-                initial={{ width: 0 }}
-                animate={{ width: `${levelPct}%` }}
-                transition={{ duration: 0.8, ease: 'easeOut' }}
-              />
-            </div>
-            <span className="text-xs text-gray-400 dark:text-gray-500 shrink-0">{xp} XP</span>
-          </div>
-        </motion.header>
-
-        {/* Lesson Map */}
-        <main className="max-w-lg mx-auto pt-4 px-2">
-          <LessonMap />
-        </main>
+          <GarudaCollage />
+        </div>
+      </section>
+      <div className="garuda-shell">
+        <dl className="garuda-stats garuda-reveal" aria-label="Progres belajar">
+          <div><dt>Unit selesai</dt><dd>{completedUnits.length}<small> / {units.length}</small></dd></div>
+          <div><dt>Level {getLevel()}</dt><dd>{xp}<small> XP</small></dd></div>
+          <div><dt>Streak</dt><dd>{streak}<small> hari</small></dd></div>
+          <div><dt>Nyawa</dt><dd>{hearts}<small> / {maxHearts}</small></dd></div>
+          <div><dt>Gems</dt><dd>{gems}</dd></div>
+        </dl>
       </div>
-    </div>
+      <section className="garuda-path">
+        <div className="garuda-shell garuda-path-content">
+          <div className="garuda-section-rule"><StudyOrnament /></div>
+          <div className="garuda-path-heading garuda-reveal">
+            <h2>Peta belajar</h2>
+            <p>Pilih unit untuk melihat materi dan latihan.</p>
+          </div>
+          <LessonMap />
+        </div>
+      </section>
+    </main>
   );
 }

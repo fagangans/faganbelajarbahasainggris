@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
 
 const COLORS = ['#FF6B6B', '#FFE66D', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEAA7', '#DDA0DD', '#98FB98', '#FF9600', '#58CC02'];
 
@@ -8,7 +8,7 @@ function randomBetween(a, b) {
 }
 
 export default function Confetti({ active, count = 60 }) {
-  const particles = useRef(
+  const [particles] = useState(() =>
     Array.from({ length: count }, (_, i) => ({
       id: i,
       x: randomBetween(5, 95),
@@ -18,7 +18,7 @@ export default function Confetti({ active, count = 60 }) {
       duration: randomBetween(2, 4),
       rotate: randomBetween(0, 360),
     }))
-  ).current;
+  );
 
   if (!active) return null;
 

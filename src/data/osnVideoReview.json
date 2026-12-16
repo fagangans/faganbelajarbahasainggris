@@ -1,0 +1,230 @@
+[
+  {
+    "id": "bOXCLR3Wric",
+    "modules": [
+      15,
+      7,
+      3
+    ],
+    "summary": "Pengayaan tingkat lanjut. Hitung himpunan bagian dari {1, …, 2000} yang jumlah anggotanya kelipatan 5. Koefisien polinomial menyimpan banyaknya pilihan, lalu akar pangkat lima dari satu menyaring jumlah yang dicari. Perlu bilangan kompleks.",
+    "evidence": "Transkrip bahasa Inggris 3Blue1Brown · https://github.com/3b1b/captions/blob/main/2022/subsets-puzzle/english/transcript.txt",
+    "recommended": true
+  },
+  {
+    "id": "wTJI_WuZSwE",
+    "modules": [
+      15,
+      18
+    ],
+    "summary": "Balik satu koin untuk memberi tahu lokasi kunci. Dengan mewarnai titik sudut hiperkubus dan menghitung dua cara, kita membuktikan bahwa banyak petak harus berupa pangkat dua. Strategi untuk 64 petak dibahas di video terpisah.",
+    "evidence": "Transkrip bahasa Inggris 3Blue1Brown · https://github.com/3b1b/captions/blob/main/2020/chessboard-puzzle/english/transcript.txt",
+    "recommended": true
+  },
+  {
+    "id": "EK32jo7i5LQ",
+    "modules": [
+      3,
+      2
+    ],
+    "summary": "Mengapa dari 44 lengan spiral hanya 20 yang tampak jelas saat kita memilih bilangan prima? Hubungkan pendekatan π ≈ 22/7 dengan kelas sisa yang relatif prima terhadap 44. Bagian teorema Dirichlet cocok untuk pengayaan.",
+    "evidence": "Transkrip bahasa Inggris 3Blue1Brown · https://github.com/3b1b/captions/blob/main/2019/prime-spirals/english/transcript.txt",
+    "recommended": true
+  },
+  {
+    "id": "8idr1WZ1A7Q",
+    "modules": [
+      17,
+      16
+    ],
+    "summary": "Hitung peluang tepat 48 dari 50 ulasan bernilai positif. Ada 1.225 cara memilih posisinya. Perhatikan mengapa kita boleh mengalikan peluang ketika tiap ulasan saling bebas dan peluang positifnya tetap.",
+    "evidence": "Transkrip bahasa Inggris 3Blue1Brown · https://github.com/3b1b/captions/blob/main/2020/binomial-distributions/english/transcript.txt",
+    "recommended": true
+  },
+  {
+    "id": "cOTf_YEmSOU",
+    "modules": [
+      8,
+      5
+    ],
+    "summary": "Ben Sparks memberi bukti visual untuk penjumlahan deret. Materi GeoGebra pendamping mencakup bilangan segitiga, jumlah kuadrat, dan jumlah kubus. Coba nyatakan jumlah kubus sebagai kuadrat bilangan segitiga.",
+    "evidence": "Deskripsi penerbit saja · https://www.numberphile.com/videos/a-beautiful-way-to-sum-series",
+    "recommended": true
+  },
+  {
+    "id": "S5FTe5KP2Cw",
+    "modules": [
+      4,
+      8
+    ],
+    "summary": "Tony Padilla menghubungkan trik bilangan Fibonacci dengan dekomposisi Zeckendorf. Coba tulis 19 sebagai jumlah bilangan Fibonacci berbeda yang tidak berurutan.",
+    "evidence": "Deskripsi penerbit saja · https://www.numberphile.com/videos/base-fibonacci",
+    "recommended": true
+  },
+  {
+    "id": "o3QBgkQi_HA",
+    "modules": [
+      13,
+      11
+    ],
+    "summary": "Zvezdelina Stankova memakai teorema Ptolemaios untuk membuktikan sifat segi lima dan segitiga sama sisi. Pelajari dulu syarat segi empat tali busur.",
+    "evidence": "Deskripsi penerbit saja · https://www.numberphile.com/videos/pentagons-and-the-golden-ratio",
+    "recommended": true
+  },
+  {
+    "id": "NcaYEaVTA4g",
+    "modules": [
+      19,
+      2
+    ],
+    "summary": "Pengayaan tingkat lanjut. Zvezdelina Stankova membahas soal keenam IMO 1988 dengan induksi. Saat mengikuti bukti, cari besaran yang mengecil pada setiap langkah.",
+    "evidence": "Deskripsi penerbit saja · https://www.numberphile.com/videos/notorious-question-six-cracked-by-induction",
+    "recommended": true
+  },
+  {
+    "id": "6Y3jHHE_hbA",
+    "modules": [
+      2
+    ],
+    "summary": "Sophie Maclean membahas sifat algoritma Euclid. Untuk latihan FPB, jelaskan mengapa mengganti bilangan yang lebih besar dengan sisa pembagian mempertahankan FPB. Deskripsi tidak merinci bukti yang ditampilkan.",
+    "evidence": "Deskripsi penerbit saja · https://www.numberphile.com/videos/euclids-algorithm",
+    "recommended": true
+  },
+  {
+    "id": "0iMtlus-afo",
+    "modules": [
+      16,
+      8
+    ],
+    "summary": "Casandra Monroe membahas beberapa sifat segitiga Pascal. Penerbit tidak merinci identitas atau contoh pencacahan yang dibuktikan.",
+    "evidence": "Deskripsi penerbit saja · https://www.numberphile.com/videos/pascals-triangle",
+    "recommended": false
+  },
+  {
+    "id": "yi-s-TTpLxY",
+    "modules": [
+      3,
+      4
+    ],
+    "summary": "Penerbit mencantumkan Tony Padilla dan tema kartu. Aturan keterbagian dan pembuktian dengan modulo belum dapat dipastikan.",
+    "evidence": "Deskripsi penerbit saja · https://www.numberphile.com/videos/divisibility-tricks",
+    "recommended": false
+  },
+  {
+    "id": "Uc0T8IvtBvE",
+    "modules": [
+      12
+    ],
+    "summary": "Penerbit mencantumkan Volkmar Welker tanpa menjelaskan konstruksi atau kaitannya dengan soal luas.",
+    "evidence": "Deskripsi penerbit saja · https://www.numberphile.com/videos/triangle-subdivision",
+    "recommended": false
+  },
+  {
+    "id": "m5evLoL0xwg",
+    "modules": [
+      10
+    ],
+    "summary": "Penerbit menyebut masalah tiga persegi bersama Zvezdelina Stankova. Teknik sudut atau garis bantu belum terverifikasi.",
+    "evidence": "Deskripsi penerbit saja · https://www.numberphile.com/videos/the-three-square-geometry-problem",
+    "recommended": false
+  },
+  {
+    "id": "4NlrfOl0l8U",
+    "modules": [
+      19
+    ],
+    "summary": "Penerbit menjelaskan perpaduan logika dan intuisi dalam AlphaGeometry. Belum ada bukti dari deskripsi bahwa siswa berlatih menyusun pembuktian geometri sendiri.",
+    "evidence": "Deskripsi penerbit saja · https://www.3blue1brown.com/lessons/alpha-geometry",
+    "recommended": false
+  },
+  {
+    "id": "0KjG8Pg6LGk",
+    "modules": [
+      14,
+      12
+    ],
+    "summary": "Mathologer memperkenalkan rumus tali sepatu untuk mencari luas poligon melalui contoh siluet kepala kucing. Coba urutkan titik sudut sebuah poligon sederhana, lalu balik urutannya. Apa yang berubah pada tanda hasil penjumlahan?",
+    "evidence": "Cuplikan pembuka transkrip dan ringkasan Glasp · https://glasp.co/youtube/0KjG8Pg6LGk",
+    "recommended": true
+  },
+  {
+    "id": "br05-gIAk2s",
+    "modules": [
+      9
+    ],
+    "summary": "Isi pelajaran belum dapat diperiksa. Pemetaan modul mengikuti usulan awal.",
+    "evidence": "Transkrip Glasp tidak tersedia tanpa masuk akun · https://glasp.co/youtube/br05-gIAk2s",
+    "recommended": false
+  },
+  {
+    "id": "cgtuNOdXbkc",
+    "modules": [
+      9
+    ],
+    "summary": "Isi pelajaran belum dapat diperiksa. Pemetaan modul mengikuti usulan awal.",
+    "evidence": "Transkrip Glasp tidak tersedia tanpa masuk akun · https://glasp.co/youtube/cgtuNOdXbkc",
+    "recommended": false
+  },
+  {
+    "id": "5srSzEbuqno",
+    "modules": [
+      9
+    ],
+    "summary": "Isi pelajaran belum dapat diperiksa. Pemetaan modul mengikuti usulan awal.",
+    "evidence": "Transkrip Glasp tidak tersedia tanpa masuk akun · https://glasp.co/youtube/5srSzEbuqno",
+    "recommended": false
+  },
+  {
+    "id": "FFEtckUNtz0",
+    "modules": [
+      6
+    ],
+    "summary": "Isi pelajaran belum dapat diperiksa. Pemetaan modul mengikuti usulan awal.",
+    "evidence": "Transkrip Glasp tidak tersedia tanpa masuk akun · https://glasp.co/youtube/FFEtckUNtz0",
+    "recommended": false
+  },
+  {
+    "id": "M53VPK1ZnuI",
+    "modules": [
+      6
+    ],
+    "summary": "Isi pelajaran belum dapat diperiksa. Pemetaan modul mengikuti usulan awal.",
+    "evidence": "Transkrip Glasp tidak tersedia tanpa masuk akun · https://glasp.co/youtube/M53VPK1ZnuI",
+    "recommended": false
+  },
+  {
+    "id": "8ZECzA4zb8c",
+    "modules": [
+      10
+    ],
+    "summary": "Isi pelajaran belum dapat diperiksa. Pemetaan modul mengikuti usulan awal.",
+    "evidence": "Transkrip Glasp tidak tersedia tanpa masuk akun · https://glasp.co/youtube/8ZECzA4zb8c",
+    "recommended": false
+  },
+  {
+    "id": "761hfebMQEM",
+    "modules": [
+      10
+    ],
+    "summary": "Isi pelajaran belum dapat diperiksa. Pemetaan modul mengikuti usulan awal.",
+    "evidence": "Transkrip Glasp tidak tersedia tanpa masuk akun · https://glasp.co/youtube/761hfebMQEM",
+    "recommended": false
+  },
+  {
+    "id": "rUiulWItECQ",
+    "modules": [
+      1
+    ],
+    "summary": "Isi pelajaran belum dapat diperiksa. Pemetaan modul mengikuti usulan awal.",
+    "evidence": "Transkrip Glasp tidak tersedia tanpa masuk akun · https://glasp.co/youtube/rUiulWItECQ",
+    "recommended": false
+  },
+  {
+    "id": "7DoLE4SrBQg",
+    "modules": [
+      1
+    ],
+    "summary": "Isi pelajaran belum dapat diperiksa. Pemetaan modul mengikuti usulan awal.",
+    "evidence": "Transkrip Glasp tidak tersedia tanpa masuk akun · https://glasp.co/youtube/7DoLE4SrBQg",
+    "recommended": false
+  }
+]

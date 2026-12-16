@@ -1,9 +1,8 @@
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { speak, stopSpeaking, isTTSSupported } from '../utils/tts';
 import { getAllUnits } from '../data/index';
-import useGameStore from '../store/useGameStore';
 
 const ACTIVITY_TYPES = [
   { key: 'study', label: 'Study', icon: '📖' },
@@ -94,7 +93,7 @@ function ListenPhase({ unit, onComplete }) {
 
   useEffect(() => {
     return () => stopSpeaking();
-  }, []);
+  }, [index]);
 
   function handlePlay() {
     if (!ttsOk) return;
@@ -130,12 +129,12 @@ function ListenPhase({ unit, onComplete }) {
 
       <div className="flex gap-3">
         {index > 0 && (
-          <button onClick={() => setIndex(i => i - 1)} className="flex-1 py-3 rounded-2xl border-2 border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 font-bold">
+          <button onClick={() => { setPlaying(false); setIndex(i => i - 1); }} className="flex-1 py-3 rounded-2xl border-2 border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 font-bold">
             ←
           </button>
         )}
         {index < sentences.length - 1 ? (
-          <button onClick={() => setIndex(i => i + 1)} className="flex-1 py-3 rounded-2xl bg-green-500 text-white font-bold hover:bg-green-600">
+          <button onClick={() => { setPlaying(false); setIndex(i => i + 1); }} className="flex-1 py-3 rounded-2xl bg-green-500 text-white font-bold hover:bg-green-600">
             Next →
           </button>
         ) : (
@@ -189,7 +188,8 @@ export default function Lesson() {
   const unitId = parseInt(id);
   const allUnits = getAllUnits();
   const unit = allUnits.find(u => u.id === unitId);
-  const [phase, setPhase] = useState(0); // 0=study, 1=listen, 2=practice, 3=challenge, 4=review
+  const [params] = useSearchParams();
+  const [phase, setPhase] = useState(() => Math.max(0, ACTIVITY_TYPES.findIndex(({ key }) => key === params.get('phase'))));
 
   if (!unit) return <div className="p-8 text-center text-gray-500">Unit not found</div>;
 
@@ -213,21 +213,21 @@ export default function Lesson() {
       <div className="max-w-lg mx-auto">
         {/* Header */}
         <div className="sticky top-0 z-10 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 px-4 py-3 flex items-center gap-3">
-          <button onClick={() => navigate(-1)} className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 text-xl">←</button>
+          <button onClick={() => navigate(-1)} aria-label="Kembali" className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 text-xl">←</button>
           <div className="flex-1">
             <div className="text-xs text-gray-400 font-semibold">Unit {unit.id}</div>
             <div className="text-sm font-extrabold text-gray-800 dark:text-white truncate">{unit.title}</div>
           </div>
-          {/* Phase dots */}
-          <div className="flex gap-1.5">
-            {phases.map((p, i) => (
-              <div
-                key={p.key}
-                className={`h-2 rounded-full transition-all ${i < phase ? 'w-4 bg-green-500' : i === phase ? 'w-4 bg-blue-500' : 'w-2 bg-gray-200 dark:bg-gray-700'}`}
-              />
-            ))}
-          </div>
+
         </div>
+
+        <nav aria-label="Bagian unit" className="garuda-english-phases px-4 py-3">
+          {phases.map((activity, index) => (
+            <button type="button" key={activity.key} aria-pressed={phase === index} onClick={() => setPhase(index)}>
+              {activity.label}
+            </button>
+          ))}
+        </nav>
 
         {/* Phase label */}
         <div className="px-4 py-3 flex items-center gap-2">
@@ -244,7 +244,7 @@ export default function Lesson() {
               <div className="text-center py-8 space-y-4">
                 <div className="text-5xl">🔁</div>
                 <h3 className="text-xl font-extrabold text-gray-800 dark:text-white">Ready to Practice?</h3>
-                <p className="text-gray-500 dark:text-gray-400">Test your knowledge with 10 questions!</p>
+                <p className="text-gray-500 dark:text-gray-400">Test your knowledge with {unit.questions.length} questions!</p>
                 <button onClick={goToExercise} className="w-full py-4 rounded-2xl bg-gradient-to-r from-green-500 to-emerald-500 text-white font-extrabold text-lg hover:opacity-90 transition-opacity">
                   Start Practice! 🚀
                 </button>
@@ -254,7 +254,7 @@ export default function Lesson() {
               <div className="text-center py-8 space-y-4">
                 <div className="text-5xl">💪</div>
                 <h3 className="text-xl font-extrabold text-gray-800 dark:text-white">Challenge Mode!</h3>
-                <p className="text-gray-500 dark:text-gray-400">Harder questions. You've got this!</p>
+                <p className="text-gray-500 dark:text-gray-400">Answer each question within 30 seconds.</p>
                 <button onClick={goToExercise} className="w-full py-4 rounded-2xl bg-gradient-to-r from-orange-500 to-red-500 text-white font-extrabold text-lg hover:opacity-90 transition-opacity">
                   Accept Challenge! ⚡
                 </button>

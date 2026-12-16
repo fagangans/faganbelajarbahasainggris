@@ -1,0 +1,87 @@
+import { useState } from 'react';
+import library from '../data/osnResources.json';
+import reviews from '../data/osnVideoReview.json';
+import lessons from '../data/osnLessons';
+
+const evaluated = new Map(reviews.map((item) => [item.id, item]));
+const formatter = new Intl.NumberFormat('id-ID');
+const dateFormatter = new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeZone: 'Asia/Jakarta' });
+
+function includesModule(item, module) {
+  if (!module) return true;
+  return (evaluated.get(item.id)?.modules ?? item.modules).includes(module);
+}
+
+export function UnitVideos({ module }) {
+  const recommended = library.videos.filter((item) => includesModule(item, module) && evaluated.get(item.id)?.recommended);
+  if (!recommended.length) return null;
+  return (
+    <div className="osn-unit-example">
+      <strong>Video terkait</strong>
+      <ul>
+        {recommended.map((item) => (
+          <li key={item.id}>
+            <a className="osn-inline-link" href={item.url} target="_blank" rel="noreferrer">{item.title} ↗</a>
+            <p>{evaluated.get(item.id).summary}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default function OsnResources() {
+  const [filter, setFilter] = useState(0);
+  const resources = library.videos.filter((item) => includesModule(item, filter));
+  const sorted = [...resources].sort((a, b) =>
+    Number(Boolean(evaluated.get(b.id)?.recommended)) - Number(Boolean(evaluated.get(a.id)?.recommended)) ||
+    (b.views ?? -1) - (a.views ?? -1));
+  return (
+    <section aria-labelledby="osn-resources-title">
+      <div className="osn-panel-heading">
+        <div><h2 id="osn-resources-title">Sumber belajar</h2><p>Arsip kompetisi, video penjelasan, dan rujukan untuk memperdalam topik.</p></div>
+      </div>
+      <h3 className="osn-reference-heading">Arsip soal dan penyelenggara</h3>
+      <div className="osn-resource-list">
+        {library.sources.map((item) => (
+          <article key={item.id}>
+            <p className="osn-eyebrow">{item.competition} · {item.official ? 'Sumber resmi' : 'Pihak ketiga'}</p>
+            <a className="osn-inline-link" href={item.url} target="_blank" rel="noreferrer">{item.title} ↗</a>
+            <p>{item.publisher} · {item.kind}</p>
+          </article>
+        ))}
+      </div>
+      <h3 className="osn-reference-heading">Contoh soal dari arsip</h3>
+      <div className="osn-resource-list">
+        {library.problems.map((item) => <article key={item.id}>
+          <p className="osn-eyebrow">{item.competition}</p>
+          <a className="osn-inline-link" href={item.sourceUrl} target="_blank" rel="noreferrer">{item.paper}{item.edition ? ` ${item.edition}` : ''} · No. {item.item} ↗</a>
+          <p>{item.guidance}</p>
+        </article>)}
+      </div>
+      <h3 className="osn-reference-heading">Video per submateri</h3>
+      <div className="osn-filters">
+        <label>Submateri <select value={filter} onChange={(event) => setFilter(Number(event.target.value))}>
+          <option value={0}>Semua submateri</option>
+          {lessons.map(([title], index) => <option key={title} value={index + 1}>MAT {index + 1} · {title}</option>)}
+        </select></label>
+      </div>
+      <div className="osn-resource-list">
+        {sorted.map((item) => {
+          const review = evaluated.get(item.id);
+          return (
+            <article key={item.id}>
+              <p className="osn-eyebrow">{review?.recommended ? 'Direkomendasikan' : review ? 'Pengayaan' : 'Kandidat'}</p>
+              <a className="osn-inline-link" href={item.url} target="_blank" rel="noreferrer">{item.title} ↗</a>
+              <p>{item.channel} · {item.level} · {item.views == null ? 'Tayangan belum terverifikasi' : `${formatter.format(item.views)} tayangan${item.checkedAt ? ` · snapshot ${dateFormatter.format(new Date(item.checkedAt))}` : ''}`}</p>
+              {item.viewsSourceUrl && <a className="osn-inline-link" href={item.viewsSourceUrl} target="_blank" rel="noreferrer">Indeks angka tayangan ↗</a>}
+              <p>{review?.summary ?? item.description}</p>
+              {review?.evidence && <p className="osn-credit">Dasar penilaian: {review.evidence.split(' · ')[0]}</p>}
+            </article>
+          );
+        })}
+      </div>
+      {!sorted.length && <p className="osn-empty">Belum ada video yang cocok untuk unit ini.</p>}
+    </section>
+  );
+}

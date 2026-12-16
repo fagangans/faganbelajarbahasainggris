@@ -2,18 +2,15 @@ import { motion } from 'framer-motion';
 import { getSectionProgress } from '../utils/progress';
 import useGameStore from '../store/useGameStore';
 
-export default function SectionBanner({ section, isActive, isLocked }) {
+export default function SectionBanner({ section, isLocked }) {
   const { completedUnits } = useGameStore();
   const progress = getSectionProgress(section.id, completedUnits);
 
   return (
-    <motion.div
-      className={`relative overflow-hidden rounded-3xl p-5 mx-4 my-6 shadow-lg select-none
+    <div
+      className={`garuda-reveal relative overflow-hidden rounded-3xl p-5 mx-4 my-6 shadow-lg select-none
         ${isLocked ? 'opacity-50 grayscale' : ''}
       `}
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
     >
       {/* Background gradient */}
       <div className={`absolute inset-0 bg-gradient-to-r ${section.bg} opacity-${isLocked ? '30' : '100'} rounded-3xl`} />
@@ -53,6 +50,6 @@ export default function SectionBanner({ section, isActive, isLocked }) {
           />
         </div>
       )}
-    </motion.div>
+    </div>
   );
 }

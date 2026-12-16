@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   DndContext,
   closestCenter,
@@ -43,10 +43,6 @@ export default function DragDropQuestion({ question, onAnswer, disabled }) {
     question.options.map((w, i) => ({ id: `word-${i}-${w}`, word: w }))
   );
   const [activeId, setActiveId] = useState(null);
-
-  useEffect(() => {
-    setItems(question.options.map((w, i) => ({ id: `word-${i}-${w}`, word: w })));
-  }, [question]);
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),

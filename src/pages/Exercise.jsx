@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useEffectEvent, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import ExerciseCard from '../components/ExerciseCard';
@@ -43,8 +43,9 @@ export default function Exercise() {
   const [showConfetti, setShowConfetti] = useState(false);
   const [result, setResult] = useState(null);
   const [timeLeft, setTimeLeft] = useState(mode === 'challenge' ? 30 : null);
+  const [answered, setAnswered] = useState(false);
   const [recoveryModalOpen, setRecoveryModalOpen] = useState(false);
-  const { loseHeart, hearts, maxHearts, gainHeart, spendGems, refillAllHearts, completeUnit, updateStreak, addXP, addGems, gems } = useGameStore();
+  const { loseHeart, hearts, maxHearts, gainHeart, spendGems, refillAllHearts, completeUnit, updateStreak, gems } = useGameStore();
 
   const timerRef = useRef(null);
   const purchasingRef = useRef(false);
@@ -70,52 +71,29 @@ export default function Exercise() {
     purchasingRef.current = false;
   }
 
-  useEffect(() => {
-    if (mode === 'challenge' && !done && !recoveryModalOpen) {
-      timerRef.current = setInterval(() => {
-        setTimeLeft(t => {
-          if (t <= 1) {
-            clearInterval(timerRef.current);
-            handleTimeOut();
-            return 0;
-          }
-          return t - 1;
-        });
-      }, 1000);
-    }
-    return () => clearInterval(timerRef.current);
-  }, [qIndex, done, mode, recoveryModalOpen]);
-
-  function handleTimeOut() {
-    setWrong(w => w + 1);
-    loseHeart();
-    const q = questions[qIndex];
-    setMistakes(m => [...m, { question: q, userAnswer: 'Time out!' }]);
-    next();
-  }
-
   function handleCorrect() {
+    setAnswered(true);
     setCorrect(c => c + 1);
-    addXP(10);
-    addGems(2);
     if (mode === 'challenge') {
       clearInterval(timerRef.current);
       setTimeLeft(30);
     }
   }
 
-  function handleWrong() {
+  function handleWrong(userAnswer) {
+    setAnswered(true);
     setWrong(w => w + 1);
     loseHeart();
     const q = questions[qIndex];
-    setMistakes(m => [...m, { question: q, userAnswer: '' }]);
+    setMistakes(m => [...m, { question: q, userAnswer }]);
   }
 
   function next() {
     const nextIdx = qIndex + 1;
-    if (nextIdx >= questions.length || hearts <= 0) {
-      finish(correct + (qIndex === questions.length - 1 ? (correct < questions.length ? 0 : 1) : 0));
+    if (nextIdx >= questions.length) {
+      finish(correct);
     } else {
+      setAnswered(false);
       setQIndex(nextIdx);
       if (mode === 'challenge') setTimeLeft(30);
     }
@@ -141,12 +119,32 @@ export default function Exercise() {
     }
   }
 
+  const handleTimeOut = useEffectEvent(() => {
+    setWrong((value) => value + 1);
+    loseHeart();
+    setMistakes((items) => [...items, { question: questions[qIndex], userAnswer: 'Time out!' }]);
+    next();
+  });
+
+  useEffect(() => {
+    if (mode !== 'challenge' || done || answered || hearts <= 0 || recoveryModalOpen) return;
+    timerRef.current = setInterval(() => setTimeLeft((value) => Math.max(0, value - 1)), 1000);
+    return () => clearInterval(timerRef.current);
+  }, [qIndex, done, mode, answered, hearts, recoveryModalOpen]);
+
+  useEffect(() => {
+    if (mode === 'challenge' && !done && !answered && hearts > 0 && !recoveryModalOpen && timeLeft === 0) {
+      const timeout = setTimeout(() => handleTimeOut(), 0);
+      return () => clearTimeout(timeout);
+    }
+  }, [timeLeft, mode, done, answered, hearts, recoveryModalOpen]);
+
   if (!unit) return <div className="p-8 text-center text-gray-500">Unit not found</div>;
   if (questions.length === 0) return <div className="p-8 text-center text-gray-500">No questions for this unit yet.</div>;
 
   const progress = ((qIndex) / questions.length) * 100;
 
-  if (hearts <= 0 && !done) {
+  if (hearts <= 0 && !done && !answered) {
     const canBuyOne = gems >= HEART_COST && hearts < maxHearts;
     const canRefill = gems >= REFILL_COST && hearts < maxHearts;
 
@@ -295,7 +293,7 @@ export default function Exercise() {
           )}
 
           {/* Buttons */}
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             <button
               onClick={() => navigate('/')}
               className="flex-1 py-3 rounded-2xl border-2 border-gray-200 dark:border-gray-700 font-bold text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800"
@@ -304,18 +302,23 @@ export default function Exercise() {
             </button>
             {result.stars < 3 && (
               <button
-                onClick={() => { setDone(false); setQIndex(0); setCorrect(0); setWrong(0); setMistakes([]); }}
+                onClick={() => { setDone(false); setAnswered(false); setTimeLeft(mode === 'challenge' ? 30 : null); setQIndex(0); setCorrect(0); setWrong(0); setMistakes([]); }}
                 className="flex-1 py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-red-500 text-white font-bold hover:opacity-90"
               >
                 Try Again 🔄
               </button>
             )}
-            <button
+            <button type="button"
+              onClick={() => navigate(`/lesson/${unitId}?phase=${mode === 'challenge' ? 'review' : 'challenge'}`)}
+              className="flex-1 py-3 rounded-2xl border-2 border-gray-200 dark:border-gray-700 font-bold dark:text-white">
+              {mode === 'challenge' ? 'Review' : 'Challenge'}
+            </button>
+            {allUnits.some((item) => item.id === unitId + 1) && result.stars > 0 && <button
               onClick={() => navigate(`/lesson/${unitId + 1}`)}
               className="flex-1 py-3 rounded-2xl bg-gradient-to-r from-green-500 to-emerald-500 text-white font-bold hover:opacity-90"
             >
               Next Unit →
-            </button>
+            </button>}
           </div>
         </div>
       </div>
@@ -355,7 +358,7 @@ export default function Exercise() {
         <div className="px-4 py-4 pb-24">
           <AnimatePresence mode="wait">
             <ExerciseCard
-              key={q.id}
+              key={qIndex}
               question={q}
               onNext={next}
               onCorrect={handleCorrect}

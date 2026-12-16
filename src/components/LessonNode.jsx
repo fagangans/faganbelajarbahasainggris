@@ -11,18 +11,6 @@ const NODE_COLORS = [
   { bg: 'bg-teal-500', border: 'border-teal-600', glow: '#14b8a6' },
 ];
 
-function StarRow({ count }) {
-  return (
-    <div className="flex gap-0.5 mt-0.5">
-      {[1, 2, 3].map((i) => (
-        <span key={i} className={`text-xs ${i <= count ? 'text-yellow-300' : 'text-white/30'}`}>
-          ★
-        </span>
-      ))}
-    </div>
-  );
-}
-
 export default function LessonNode({ unit, onClick, style }) {
   const { completedUnits, unlockedUnits, unitStars, currentUnitId } = useGameStore();
   const isCompleted = completedUnits.includes(unit.id);
@@ -64,7 +52,10 @@ export default function LessonNode({ unit, onClick, style }) {
   }
 
   return (
-    <motion.div
+    <motion.button
+      type="button"
+      disabled={isLocked}
+      aria-current={isCurrent ? "step" : undefined}
       style={style}
       className="flex flex-col items-center cursor-pointer select-none"
       onClick={() => !isLocked && onClick(unit)}
@@ -124,6 +115,6 @@ export default function LessonNode({ unit, onClick, style }) {
         </div>
         <div className="text-xs text-gray-400">{unit.category}</div>
       </div>
-    </motion.div>
+    </motion.button>
   );
 }

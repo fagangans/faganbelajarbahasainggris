@@ -54,15 +54,16 @@ function rowToStore(row) {
   };
 }
 
-export async function loadCloudProgress(userId) {
+export async function loadCloudProgress(userId, signal) {
   const { data, error } = await supabase
     .from('user_progress')
     .select('*')
     .eq('user_id', userId)
-    .single();
+    .abortSignal(signal)
+    .maybeSingle();
 
-  if (error || !data) return null;
-  return rowToStore(data);
+  if (error) throw error;
+  return data ? rowToStore(data) : null;
 }
 
 export async function saveCloudProgress(state, userId) {
@@ -90,10 +91,10 @@ export async function saveCloudProgress(state, userId) {
 export function mergeProgress(local, cloud) {
   if (!cloud) return local;
   if (!local) return cloud;
-  const base = cloud.xp >= local.xp ? cloud : local;
+  const base = local._userId && local.xp >= cloud.xp ? local : cloud;
   const localOwned = Array.isArray(local.ownedAvatars) ? local.ownedAvatars : ['owl'];
   const cloudOwned = Array.isArray(cloud.ownedAvatars) ? cloud.ownedAvatars : ['owl'];
   const ownedAvatars = [...new Set([...localOwned, ...cloudOwned])];
   const equippedAvatar = ownedAvatars.includes(base.equippedAvatar) ? base.equippedAvatar : 'owl';
-  return { ...base, ownedAvatars, equippedAvatar };
+  return { ...rowToStore(storeToRow(base, local._userId)), ownedAvatars, equippedAvatar };
 }

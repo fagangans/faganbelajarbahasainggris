@@ -1,0 +1,905 @@
+{
+  "sources": [
+    {
+      "id": "osn-sma-2026",
+      "competition": "OSN SMA",
+      "title": "Olimpiade Sains Nasional 2026 — Jenjang SMA",
+      "publisher": "Pusat Prestasi Nasional",
+      "kind": "Panduan resmi",
+      "official": true,
+      "url": "https://pusatprestasinasional.kemendikdasmen.go.id/event/riset-dan-inovasi/sma/olimpiade-sains-nasional-2026-2026-sma"
+    },
+    {
+      "id": "osn-sma-adendum-2026",
+      "competition": "OSN SMA",
+      "title": "Adendum Panduan OSN 2026 Jenjang DIKMEN",
+      "publisher": "Pusat Prestasi Nasional",
+      "kind": "PDF panduan resmi",
+      "official": true,
+      "url": "https://pusatprestasinasional.kemendikdasmen.go.id/uploads/lampiran/Adendum%20Panduan%20OSN%202026%20Jenjang%20DIKMEN.pdf"
+    },
+    {
+      "id": "osn-archive-national",
+      "competition": "OSN SMA",
+      "title": "Indonesia MO Problems and Solutions",
+      "publisher": "Art of Problem Solving Wiki",
+      "kind": "Arsip soal pihak ketiga",
+      "official": false,
+      "url": "https://artofproblemsolving.com/wiki/index.php/Indonesia_MO_Problems_and_Solutions"
+    },
+    {
+      "id": "osnk-2024",
+      "competition": "OSN SMA",
+      "title": "Soal dan Pembahasan OSN-K Bidang Matematika SMA/MA Tahun 2024",
+      "publisher": "Mathcyber1997",
+      "kind": "Pembahasan soal OSN-K oleh pihak ketiga",
+      "official": false,
+      "url": "https://mathcyber1997.com/osn-k-matematika-sma-2024-dasar/"
+    },
+    {
+      "id": "seamo-samples",
+      "competition": "SEAMO",
+      "title": "SEAMO — Sample Papers",
+      "publisher": "SEAMO",
+      "kind": "Arsip contoh soal resmi",
+      "official": true,
+      "url": "https://seamo-official.org/resources"
+    },
+    {
+      "id": "seamo-paper-e",
+      "competition": "SEAMO",
+      "title": "SEAMO Paper E — Sample Questions & Solutions",
+      "publisher": "SEAMO",
+      "kind": "PDF contoh soal dan solusi resmi",
+      "official": true,
+      "url": "https://seamo.sgp1.digitaloceanspaces.com/images/resources/paper-E.pdf"
+    },
+    {
+      "id": "seamo-syllabus-e",
+      "competition": "SEAMO",
+      "title": "SEAMO Paper E — Syllabus",
+      "publisher": "SEAMO",
+      "kind": "PDF silabus resmi",
+      "official": true,
+      "url": "https://seamo.sgp1.digitaloceanspaces.com/images/resources/syllabus-E.pdf"
+    },
+    {
+      "id": "seamo-paper-f",
+      "competition": "SEAMO",
+      "title": "SEAMO Paper F — Sample Questions & Solutions",
+      "publisher": "SEAMO",
+      "kind": "PDF contoh soal dan solusi resmi",
+      "official": true,
+      "url": "https://seamo.sgp1.digitaloceanspaces.com/images/resources/paper-F.pdf"
+    },
+    {
+      "id": "seamo-syllabus-f",
+      "competition": "SEAMO",
+      "title": "SEAMO Paper F — Syllabus",
+      "publisher": "SEAMO",
+      "kind": "PDF silabus resmi",
+      "official": true,
+      "url": "https://seamo.sgp1.digitaloceanspaces.com/images/resources/syllabus-F.pdf"
+    },
+    {
+      "id": "amo-simcc",
+      "competition": "AMO",
+      "title": "American Mathematics Olympiad",
+      "publisher": "SIMCC",
+      "kind": "Laman dan silabus resmi",
+      "official": true,
+      "url": "https://amo.simcc.org/"
+    },
+    {
+      "id": "amo-mock-10-11-12",
+      "competition": "AMO",
+      "title": "AMO Grade 10–12 — Mock Test Paper Set 1",
+      "publisher": "SIMCC",
+      "kind": "PDF simulasi resmi",
+      "official": true,
+      "url": "https://simcc.org/wp-content/uploads/2025/03/AMO-MOCK-UP-Grade-10-11-12.pdf"
+    },
+    {
+      "id": "amo-mock-9",
+      "competition": "AMO",
+      "title": "AMO Grade 9 — Mock Test Paper Set 1",
+      "publisher": "SIMCC",
+      "kind": "PDF simulasi resmi",
+      "official": true,
+      "url": "https://simcc.org/wp-content/uploads/2025/03/AMO-MOCK-UP-Grade-9.pdf"
+    },
+    {
+      "id": "osn-national-2024",
+      "competition": "OSN SMA",
+      "title": "2024 Indonesia MO Problems",
+      "publisher": "Art of Problem Solving Wiki",
+      "kind": "Salinan soal tingkat nasional oleh pihak ketiga",
+      "official": false,
+      "url": "https://artofproblemsolving.com/wiki/index.php?title=2024_Indonesia_MO_Problems"
+    }
+  ],
+  "videos": [
+    {
+      "id": "6Y3jHHE_hbA",
+      "videoId": "6Y3jHHE_hbA",
+      "url": "https://www.youtube.com/watch?v=6Y3jHHE_hbA",
+      "moduleIds": [
+        "MAT02"
+      ],
+      "modules": [
+        2
+      ],
+      "title": "Euclid's Algorithm - Numberphile",
+      "youtubeTitle": "Euclid's Algorithm - Numberphile",
+      "channel": "Numberphile",
+      "channelUrl": "https://www.youtube.com/@numberphile",
+      "language": "en",
+      "level": "Menengah",
+      "description": "Algoritme Euclid untuk menentukan FPB dengan sisa pembagian.",
+      "publishedAt": "2026-01-16",
+      "sourcePublishedAt": "2026-01-16",
+      "views": 222681,
+      "sourceUrl": "https://www.numberphile.com/videos/euclids-algorithm",
+      "transcriptUrl": null,
+      "companionArticleUrl": null,
+      "checkedAt": "2026-12-15T23:58:07.682Z",
+      "viewsSourceUrl": "https://socialcounts.org/youtube-video-live-view-count/6Y3jHHE_hbA"
+    },
+    {
+      "id": "yi-s-TTpLxY",
+      "videoId": "yi-s-TTpLxY",
+      "url": "https://www.youtube.com/watch?v=yi-s-TTpLxY",
+      "moduleIds": [
+        "MAT02",
+        "MAT04"
+      ],
+      "modules": [
+        2,
+        4
+      ],
+      "title": "Divisibility Tricks - Numberphile",
+      "youtubeTitle": "Divisibility Tricks - Numberphile",
+      "channel": "Numberphile",
+      "channelUrl": "https://www.youtube.com/@numberphile",
+      "language": "en",
+      "level": "Menengah",
+      "description": "Uji habis dibagi dengan memanfaatkan struktur nilai tempat dan digit.",
+      "publishedAt": "2019-01-17",
+      "sourcePublishedAt": "2019-01-17",
+      "views": 962588,
+      "sourceUrl": "https://www.numberphile.com/videos/divisibility-tricks",
+      "transcriptUrl": null,
+      "companionArticleUrl": null,
+      "checkedAt": "2026-12-15T19:28:13.878Z",
+      "viewsSourceUrl": "https://socialcounts.org/youtube-video-live-view-count/yi-s-TTpLxY"
+    },
+    {
+      "id": "0iMtlus-afo",
+      "videoId": "0iMtlus-afo",
+      "url": "https://www.youtube.com/watch?v=0iMtlus-afo",
+      "moduleIds": [
+        "MAT16"
+      ],
+      "modules": [
+        16
+      ],
+      "title": "Pascal's Triangle - Numberphile",
+      "youtubeTitle": "Pascal's Triangle - Numberphile",
+      "channel": "Numberphile",
+      "channelUrl": "https://www.youtube.com/@numberphile",
+      "language": "en",
+      "level": "Menengah",
+      "description": "Koefisien binomial dan pola Segitiga Pascal.",
+      "publishedAt": "2017-03-10",
+      "sourcePublishedAt": "2017-03-10",
+      "views": 742505,
+      "sourceUrl": "https://www.numberphile.com/videos/pascals-triangle",
+      "transcriptUrl": null,
+      "companionArticleUrl": null,
+      "checkedAt": "2026-12-16T09:59:13.496Z",
+      "viewsSourceUrl": "https://socialcounts.org/youtube-video-live-view-count/0iMtlus-afo"
+    },
+    {
+      "id": "Uc0T8IvtBvE",
+      "videoId": "Uc0T8IvtBvE",
+      "url": "https://www.youtube.com/watch?v=Uc0T8IvtBvE",
+      "moduleIds": [
+        "MAT10",
+        "MAT12"
+      ],
+      "modules": [
+        10,
+        12
+      ],
+      "title": "Triangle Subdivision - Numberphile",
+      "youtubeTitle": "Triangle Subdivision - Numberphile",
+      "channel": "Numberphile",
+      "channelUrl": "https://www.youtube.com/@numberphile",
+      "language": "en",
+      "level": "Lanjutan",
+      "description": "Membagi segitiga menjadi bagian-bagian lebih kecil untuk menelusuri pola geometri.",
+      "publishedAt": "2023-02-09",
+      "sourcePublishedAt": "2023-02-09",
+      "views": 184771,
+      "sourceUrl": "https://www.numberphile.com/videos/triangle-subdivision",
+      "transcriptUrl": null,
+      "companionArticleUrl": null,
+      "checkedAt": "2026-12-16T15:00:11.418Z",
+      "viewsSourceUrl": "https://socialcounts.org/youtube-video-live-view-count/Uc0T8IvtBvE"
+    },
+    {
+      "id": "EK32jo7i5LQ",
+      "videoId": "EK32jo7i5LQ",
+      "url": "https://www.youtube.com/watch?v=EK32jo7i5LQ",
+      "moduleIds": [
+        "MAT03"
+      ],
+      "modules": [
+        3
+      ],
+      "title": "Why do prime numbers make these spirals? | Dirichlet’s theorem and pi approximations",
+      "youtubeTitle": "Why do prime numbers make these spirals? | Dirichlet’s theorem and pi approximations",
+      "channel": "3Blue1Brown",
+      "channelUrl": "https://www.youtube.com/@3blue1brown",
+      "language": "en",
+      "level": "Lanjutan",
+      "description": "Pola bilangan prima melalui kelas sisa, sudut, dan pendekatan terhadap π.",
+      "publishedAt": "2019-10-08",
+      "sourcePublishedAt": "2019-10-08",
+      "views": 7715849,
+      "sourceUrl": "https://www.3blue1brown.com/lessons/prime-spirals/",
+      "transcriptUrl": null,
+      "companionArticleUrl": "https://www.3blue1brown.com/lessons/prime-spirals/",
+      "checkedAt": "2026-12-15T22:37:14.315Z",
+      "viewsSourceUrl": "https://socialcounts.org/youtube-video-live-view-count/EK32jo7i5LQ"
+    },
+    {
+      "id": "bOXCLR3Wric",
+      "videoId": "bOXCLR3Wric",
+      "url": "https://www.youtube.com/watch?v=bOXCLR3Wric",
+      "moduleIds": [
+        "MAT15",
+        "MAT16"
+      ],
+      "modules": [
+        15,
+        16
+      ],
+      "title": "Olympiad level counting  (Generating functions)",
+      "youtubeTitle": "Olympiad level counting  (Generating functions)",
+      "channel": "3Blue1Brown",
+      "channelUrl": "https://www.youtube.com/@3blue1brown",
+      "language": "en",
+      "level": "Lanjutan",
+      "description": "Soal olimpiade tentang jumlah elemen himpunan bagian dan metode fungsi pembangkit.",
+      "publishedAt": "2022-05-23",
+      "sourcePublishedAt": "2022-05-23",
+      "views": 2451184,
+      "sourceUrl": "https://www.3blue1brown.com/lessons/subsets-puzzle/",
+      "transcriptUrl": null,
+      "companionArticleUrl": "https://www.3blue1brown.com/lessons/subsets-puzzle/",
+      "checkedAt": "2026-12-16T07:11:12.597Z",
+      "viewsSourceUrl": "https://socialcounts.org/youtube-video-live-view-count/bOXCLR3Wric"
+    },
+    {
+      "id": "8idr1WZ1A7Q",
+      "videoId": "8idr1WZ1A7Q",
+      "url": "https://www.youtube.com/watch?v=8idr1WZ1A7Q",
+      "moduleIds": [
+        "MAT17"
+      ],
+      "modules": [
+        17
+      ],
+      "title": "Binomial distributions | Probabilities of probabilities, part 1",
+      "youtubeTitle": "Binomial distributions | Probabilities of probabilities, part 1",
+      "channel": "3Blue1Brown",
+      "channelUrl": "https://www.youtube.com/@3blue1brown",
+      "language": "en",
+      "level": "Lanjutan",
+      "description": "Peluang beberapa keberhasilan yang dihitung dengan koefisien binomial.",
+      "publishedAt": "2020-03-15",
+      "sourcePublishedAt": "2020-03-15",
+      "views": 2718487,
+      "sourceUrl": "https://www.3blue1brown.com/lessons/binomial-distributions/",
+      "transcriptUrl": null,
+      "companionArticleUrl": "https://www.3blue1brown.com/lessons/binomial-distributions/",
+      "checkedAt": "2026-12-16T03:25:41.953Z",
+      "viewsSourceUrl": "https://socialcounts.org/youtube-video-live-view-count/8idr1WZ1A7Q"
+    },
+    {
+      "id": "4NlrfOl0l8U",
+      "videoId": "4NlrfOl0l8U",
+      "url": "https://www.youtube.com/watch?v=4NlrfOl0l8U",
+      "moduleIds": [
+        "MAT10",
+        "MAT13"
+      ],
+      "modules": [
+        10,
+        13
+      ],
+      "title": "The AI that solved IMO Geometry Problems | Guest video by @Aleph0",
+      "youtubeTitle": "The AI that solved IMO Geometry Problems | Guest video by @Aleph0",
+      "channel": "3Blue1Brown",
+      "channelUrl": "https://www.youtube.com/@3blue1brown",
+      "language": "en",
+      "level": "Pengayaan",
+      "description": "Cara AlphaGeometry memecahkan soal IMO, termasuk penggunaan konstruksi tambahan dalam contoh.",
+      "publishedAt": "2025-08-17",
+      "sourcePublishedAt": "2025-08-17",
+      "views": 418542,
+      "sourceUrl": "https://www.3blue1brown.com/lessons/alpha-geometry/",
+      "transcriptUrl": null,
+      "companionArticleUrl": "https://www.3blue1brown.com/lessons/alpha-geometry/",
+      "checkedAt": "2026-12-16T02:44:27.243Z",
+      "viewsSourceUrl": "https://socialcounts.org/youtube-video-live-view-count/4NlrfOl0l8U"
+    },
+    {
+      "id": "wTJI_WuZSwE",
+      "videoId": "wTJI_WuZSwE",
+      "url": "https://www.youtube.com/watch?v=wTJI_WuZSwE",
+      "moduleIds": [
+        "MAT01",
+        "MAT18"
+      ],
+      "modules": [
+        1,
+        18
+      ],
+      "title": "The impossible chessboard puzzle",
+      "youtubeTitle": "The impossible chessboard puzzle",
+      "channel": "3Blue1Brown",
+      "channelUrl": "https://www.youtube.com/@3blue1brown",
+      "language": "en",
+      "level": "Lanjutan",
+      "description": "Paritas dan XOR untuk menganalisis perubahan satu koin di papan catur.",
+      "publishedAt": "2020-07-05",
+      "sourcePublishedAt": "2020-07-05",
+      "views": 2157100,
+      "sourceUrl": "https://www.3blue1brown.com/lessons/chessboard-puzzle/",
+      "transcriptUrl": null,
+      "companionArticleUrl": "https://www.3blue1brown.com/lessons/chessboard-puzzle/",
+      "checkedAt": "2026-12-16T00:07:19.333Z",
+      "viewsSourceUrl": "https://socialcounts.org/youtube-video-live-view-count/wTJI_WuZSwE"
+    },
+    {
+      "id": "NcaYEaVTA4g",
+      "videoId": "NcaYEaVTA4g",
+      "url": "https://www.youtube.com/watch?v=NcaYEaVTA4g",
+      "moduleIds": [
+        "MAT02",
+        "MAT08"
+      ],
+      "modules": [
+        2,
+        8
+      ],
+      "title": "The Notorious Question Six (cracked by Induction) - Numberphile",
+      "youtubeTitle": "The Notorious Question Six (cracked by Induction) - Numberphile",
+      "channel": "Numberphile",
+      "channelUrl": "https://www.youtube.com/@numberphile",
+      "language": "en",
+      "level": "Lanjutan",
+      "description": "Soal 6 IMO 1988 tentang pembagian dan kuadrat sempurna, dengan pembuktian melalui induksi.",
+      "publishedAt": "2022-08-05",
+      "sourcePublishedAt": "2022-08-09",
+      "views": 344377,
+      "sourceUrl": "https://www.numberphile.com/videos/notorious-question-six-cracked-by-induction",
+      "transcriptUrl": null,
+      "companionArticleUrl": null,
+      "checkedAt": "2026-12-16T00:57:19.096Z",
+      "viewsSourceUrl": "https://socialcounts.org/youtube-video-live-view-count/NcaYEaVTA4g"
+    },
+    {
+      "id": "cOTf_YEmSOU",
+      "videoId": "cOTf_YEmSOU",
+      "url": "https://www.youtube.com/watch?v=cOTf_YEmSOU",
+      "moduleIds": [
+        "MAT05",
+        "MAT08"
+      ],
+      "modules": [
+        5,
+        8
+      ],
+      "title": "A Beautiful Way to Sum Series",
+      "youtubeTitle": "1³+2³+3³+4³+5³+6³+7³+8³+9³+10³+11³+12³+13³+14³+15³+16³+17³+18³+19³+20³+21³+22³+23³+24³+25³+26³+...",
+      "channel": "Numberphile",
+      "channelUrl": "https://www.youtube.com/@numberphile",
+      "language": "en",
+      "level": "Lanjutan",
+      "description": "Pembuktian visual untuk rumus jumlah pangkat tiga.",
+      "publishedAt": "2026-07-18",
+      "sourcePublishedAt": "2026-07-18",
+      "views": 185143,
+      "sourceUrl": "https://www.numberphile.com/videos/a-beautiful-way-to-sum-series",
+      "transcriptUrl": null,
+      "companionArticleUrl": null,
+      "checkedAt": "2026-12-16T10:54:08.998Z",
+      "viewsSourceUrl": "https://socialcounts.org/youtube-video-live-view-count/cOTf_YEmSOU"
+    },
+    {
+      "id": "m5evLoL0xwg",
+      "videoId": "m5evLoL0xwg",
+      "url": "https://www.youtube.com/watch?v=m5evLoL0xwg",
+      "moduleIds": [
+        "MAT10",
+        "MAT11"
+      ],
+      "modules": [
+        10,
+        11
+      ],
+      "title": "The Three Square Geometry Problem - Numberphile",
+      "youtubeTitle": "The Three Square Geometry Problem - Numberphile",
+      "channel": "Numberphile",
+      "channelUrl": "https://www.youtube.com/@numberphile",
+      "language": "en",
+      "level": "Menengah",
+      "description": "Mencari ukuran sudut pada tiga persegi menggunakan garis bantu.",
+      "publishedAt": "2014-09-18",
+      "sourcePublishedAt": "2014-09-18",
+      "views": 1079280,
+      "sourceUrl": "https://www.numberphile.com/videos/the-three-square-geometry-problem",
+      "transcriptUrl": null,
+      "companionArticleUrl": null,
+      "checkedAt": "2026-12-16T16:09:15.628Z",
+      "viewsSourceUrl": "https://socialcounts.org/youtube-video-live-view-count/m5evLoL0xwg"
+    },
+    {
+      "id": "o3QBgkQi_HA",
+      "videoId": "o3QBgkQi_HA",
+      "url": "https://www.youtube.com/watch?v=o3QBgkQi_HA",
+      "moduleIds": [
+        "MAT06",
+        "MAT11"
+      ],
+      "modules": [
+        6,
+        11
+      ],
+      "title": "Pentagons and the Golden Ratio - Numberphile",
+      "youtubeTitle": "Pentagons and the Golden Ratio - Numberphile",
+      "channel": "Numberphile",
+      "channelUrl": "https://www.youtube.com/@numberphile",
+      "language": "en",
+      "level": "Lanjutan",
+      "description": "Hubungan rasio emas, segilima beraturan, dan persamaan kuadrat.",
+      "publishedAt": "2020-02-09",
+      "sourcePublishedAt": "2020-02-09",
+      "views": 280108,
+      "sourceUrl": "https://www.numberphile.com/videos/pentagons-and-the-golden-ratio",
+      "transcriptUrl": null,
+      "companionArticleUrl": null,
+      "checkedAt": "2026-12-16T07:21:08.620Z",
+      "viewsSourceUrl": "https://socialcounts.org/youtube-video-live-view-count/o3QBgkQi_HA"
+    },
+    {
+      "id": "S5FTe5KP2Cw",
+      "videoId": "S5FTe5KP2Cw",
+      "url": "https://www.youtube.com/watch?v=S5FTe5KP2Cw",
+      "moduleIds": [
+        "MAT04",
+        "MAT08"
+      ],
+      "modules": [
+        4,
+        8
+      ],
+      "title": "Base Fibonacci - Numberphile",
+      "youtubeTitle": "Base Fibonacci - Numberphile",
+      "channel": "Numberphile",
+      "channelUrl": "https://www.youtube.com/@numberphile",
+      "language": "en",
+      "level": "Lanjutan",
+      "description": "Representasi bilangan sebagai jumlah suku Fibonacci.",
+      "publishedAt": "2026-01-09",
+      "sourcePublishedAt": "2026-01-09",
+      "views": 172506,
+      "sourceUrl": "https://www.numberphile.com/videos/base-fibonacci",
+      "transcriptUrl": null,
+      "companionArticleUrl": null,
+      "checkedAt": "2026-12-16T04:15:18.812Z",
+      "viewsSourceUrl": "https://socialcounts.org/youtube-video-live-view-count/S5FTe5KP2Cw"
+    },
+    {
+      "id": "dTWKKvlZB08",
+      "videoId": "dTWKKvlZB08",
+      "url": "https://www.youtube.com/watch?v=dTWKKvlZB08",
+      "moduleIds": [
+        "MAT06",
+        "MAT11"
+      ],
+      "modules": [
+        6,
+        11
+      ],
+      "title": "Golden Proof - Numberphile",
+      "youtubeTitle": "Golden Proof - Numberphile",
+      "channel": "Numberphile",
+      "channelUrl": "https://www.youtube.com/@numberphile",
+      "language": "en",
+      "level": "Lanjutan",
+      "description": "Argumen geometri untuk rasio emas yang menghubungkan kesebangunan dan persamaan kuadrat.",
+      "publishedAt": "2014-09-22",
+      "sourcePublishedAt": "2014-09-22",
+      "views": 838446,
+      "sourceUrl": "https://www.numberphile.com/videos/golden-proof",
+      "transcriptUrl": null,
+      "companionArticleUrl": null,
+      "checkedAt": "2026-12-15T21:05:13.522Z",
+      "viewsSourceUrl": "https://socialcounts.org/youtube-video-live-view-count/dTWKKvlZB08"
+    },
+    {
+      "id": "bRIL9kMJJSc",
+      "videoId": "bRIL9kMJJSc",
+      "url": "https://www.youtube.com/watch?v=bRIL9kMJJSc",
+      "moduleIds": [
+        "MAT15"
+      ],
+      "modules": [
+        15
+      ],
+      "title": "How many ways can circles overlap? - Numberphile",
+      "youtubeTitle": "How many ways can circles overlap? - Numberphile",
+      "channel": "Numberphile",
+      "channelUrl": "https://www.youtube.com/@numberphile",
+      "language": "en",
+      "level": "Pengayaan",
+      "description": "Menghitung kemungkinan konfigurasi beberapa lingkaran.",
+      "publishedAt": "2019-04-14",
+      "sourcePublishedAt": "2019-04-15",
+      "views": 1799206,
+      "sourceUrl": "https://www.numberphile.com/videos/overlapping-circles",
+      "transcriptUrl": null,
+      "companionArticleUrl": null,
+      "checkedAt": "2026-12-16T10:37:08.121Z",
+      "viewsSourceUrl": "https://socialcounts.org/youtube-video-live-view-count/bRIL9kMJJSc"
+    },
+    {
+      "id": "rUiulWItECQ",
+      "videoId": "rUiulWItECQ",
+      "url": "https://www.youtube.com/watch?v=rUiulWItECQ",
+      "moduleIds": [
+        "MAT01",
+        "MAT18"
+      ],
+      "modules": [
+        1,
+        18
+      ],
+      "title": "Parity of permutations, impossible puzzles and the magical determinant",
+      "youtubeTitle": "Parity of permutations, impossible puzzles and the magical determinant",
+      "channel": "Mathologer",
+      "channelUrl": "https://www.youtube.com/@Mathologer",
+      "language": "en",
+      "level": "Lanjutan",
+      "description": "Paritas permutasi untuk menjelaskan kapan suatu susunan puzzle dapat dicapai.",
+      "sourcePublishedAt": null,
+      "sourceUrl": "https://www.youtube.com/watch?v=rUiulWItECQ",
+      "transcriptUrl": null,
+      "companionArticleUrl": null,
+      "relatedReadingUrl": null,
+      "publishedAt": "2026-04-11",
+      "checkedAt": "2026-12-16T18:44:47.216Z",
+      "views": 50838,
+      "viewsSourceUrl": "https://socialcounts.org/youtube-video-live-view-count/rUiulWItECQ"
+    },
+    {
+      "id": "M53VPK1ZnuI",
+      "videoId": "M53VPK1ZnuI",
+      "url": "https://www.youtube.com/watch?v=M53VPK1ZnuI",
+      "moduleIds": [
+        "MAT06"
+      ],
+      "modules": [
+        6
+      ],
+      "title": "[PMO Tutorial #6] Vieta's Formulas (Quadratic Case) - Algebra",
+      "youtubeTitle": "[PMO Tutorial #6] Vieta's Formulas (Quadratic Case) - Algebra",
+      "channel": "Mathematical Society of the Philippines",
+      "channelUrl": "https://www.youtube.com/@mathematicalsocietyoftheph8943",
+      "language": "en",
+      "level": "Menengah",
+      "description": "Rumus Vieta untuk jumlah dan hasil kali akar persamaan kuadrat.",
+      "sourcePublishedAt": null,
+      "sourceUrl": "https://www.youtube.com/watch?v=M53VPK1ZnuI",
+      "transcriptUrl": null,
+      "companionArticleUrl": null,
+      "relatedReadingUrl": "https://artofproblemsolving.com/wiki/index.php/Vieta%27s_Formulas",
+      "publishedAt": "2022-02-10",
+      "checkedAt": "2026-12-16T18:44:47.061Z",
+      "views": 10951,
+      "viewsSourceUrl": "https://socialcounts.org/youtube-video-live-view-count/M53VPK1ZnuI"
+    },
+    {
+      "id": "br05-gIAk2s",
+      "videoId": "br05-gIAk2s",
+      "url": "https://www.youtube.com/watch?v=br05-gIAk2s",
+      "moduleIds": [
+        "MAT09"
+      ],
+      "modules": [
+        9
+      ],
+      "title": "Art of Problem Solving: The AM-GM Inequality",
+      "youtubeTitle": "Art of Problem Solving: The AM-GM Inequality",
+      "channel": "Art of Problem Solving",
+      "channelUrl": "https://www.youtube.com/@ArtofProblemSolving",
+      "language": "en",
+      "level": "Menengah",
+      "description": "Ketaksamaan AM–GM, syarat suku nonnegatif, dan kasus kesamaan.",
+      "sourcePublishedAt": null,
+      "sourceUrl": "https://www.youtube.com/watch?v=br05-gIAk2s",
+      "transcriptUrl": null,
+      "companionArticleUrl": null,
+      "relatedReadingUrl": "https://artofproblemsolving.com/wiki/index.php/AM-GM_Inequality",
+      "publishedAt": "2025-01-09",
+      "checkedAt": "2026-12-16T18:44:48.224Z",
+      "views": 8439,
+      "viewsSourceUrl": "https://socialcounts.org/youtube-video-live-view-count/br05-gIAk2s"
+    },
+    {
+      "id": "5srSzEbuqno",
+      "videoId": "5srSzEbuqno",
+      "url": "https://www.youtube.com/watch?v=5srSzEbuqno",
+      "moduleIds": [
+        "MAT09"
+      ],
+      "modules": [
+        9
+      ],
+      "title": "Aljabar OSN Matematika   Penerapan ketaksamaan AMGM",
+      "youtubeTitle": "Aljabar OSN Matematika   Penerapan ketaksamaan AMGM",
+      "channel": "OSN Matematika",
+      "channelUrl": "https://www.youtube.com/@kakbhofarabiazzam",
+      "language": "id",
+      "level": "Menengah",
+      "description": "Penerapan ketaksamaan AM–GM dalam latihan aljabar olimpiade.",
+      "sourcePublishedAt": null,
+      "sourceUrl": "https://www.youtube.com/watch?v=5srSzEbuqno",
+      "transcriptUrl": null,
+      "companionArticleUrl": null,
+      "relatedReadingUrl": null,
+      "publishedAt": "2024-02-24",
+      "checkedAt": "2026-12-16T18:44:48.781Z",
+      "views": 2680,
+      "viewsSourceUrl": "https://socialcounts.org/youtube-video-live-view-count/5srSzEbuqno"
+    },
+    {
+      "id": "8ZECzA4zb8c",
+      "videoId": "8ZECzA4zb8c",
+      "url": "https://www.youtube.com/watch?v=8ZECzA4zb8c",
+      "moduleIds": [
+        "MAT10"
+      ],
+      "modules": [
+        10
+      ],
+      "title": "Geometry Tutorial #1 -Angle Chasing (Theory)",
+      "youtubeTitle": "Geometry Tutorial #1 -Angle Chasing (Theory)",
+      "channel": "little fermat",
+      "channelUrl": "https://www.youtube.com/@littlefermat",
+      "language": "en",
+      "level": "Menengah",
+      "description": "Konsep mencari sudut dengan mengikuti hubungan pada diagram geometri.",
+      "sourcePublishedAt": null,
+      "sourceUrl": "https://www.youtube.com/watch?v=8ZECzA4zb8c",
+      "transcriptUrl": null,
+      "companionArticleUrl": null,
+      "relatedReadingUrl": null,
+      "publishedAt": "2024-10-01",
+      "checkedAt": "2026-12-16T18:44:47.166Z",
+      "views": 20181,
+      "viewsSourceUrl": "https://socialcounts.org/youtube-video-live-view-count/8ZECzA4zb8c"
+    },
+    {
+      "id": "0KjG8Pg6LGk",
+      "videoId": "0KjG8Pg6LGk",
+      "url": "https://www.youtube.com/watch?v=0KjG8Pg6LGk",
+      "moduleIds": [
+        "MAT12",
+        "MAT14"
+      ],
+      "modules": [
+        12,
+        14
+      ],
+      "title": "Gauss's magic shoelace area formula and its calculus companion",
+      "youtubeTitle": "Gauss's magic shoelace area formula and its calculus companion",
+      "channel": "Mathologer",
+      "channelUrl": "https://www.youtube.com/@Mathologer",
+      "language": "en",
+      "level": "Lanjutan",
+      "description": "Rumus tali sepatu untuk menghitung luas poligon langsung dari koordinat titik sudut.",
+      "sourcePublishedAt": null,
+      "sourceUrl": "https://www.youtube.com/watch?v=0KjG8Pg6LGk",
+      "transcriptUrl": null,
+      "companionArticleUrl": null,
+      "relatedReadingUrl": "https://en.wikipedia.org/wiki/Shoelace_formula",
+      "publishedAt": "2017-06-10",
+      "checkedAt": "2026-12-16T18:44:48.221Z",
+      "views": 218611,
+      "viewsSourceUrl": "https://socialcounts.org/youtube-video-live-view-count/0KjG8Pg6LGk"
+    }
+  ],
+  "problems": [
+    {
+      "id": "osnk-2024-5",
+      "competition": "OSN SMA",
+      "sourceId": "osnk-2024",
+      "sourceUrl": "https://mathcyber1997.com/osn-k-matematika-sma-2024-dasar/",
+      "edition": 2024,
+      "paper": "OSN-K SMA/MA",
+      "item": 5,
+      "title": "Pencacahan dengan jumlah digit tetap",
+      "guidance": "Tangani syarat digit pertama sebelum menghitung solusi bilangan bulat nonnegatif.",
+      "modules": [
+        4,
+        15
+      ],
+      "reuse": "link-only"
+    },
+    {
+      "id": "osnk-2024-7",
+      "competition": "OSN SMA",
+      "sourceId": "osnk-2024",
+      "sourceUrl": "https://mathcyber1997.com/osn-k-matematika-sma-2024-dasar/",
+      "edition": 2024,
+      "paper": "OSN-K SMA/MA",
+      "item": 7,
+      "title": "Perbandingan luas segitiga",
+      "guidance": "Nyatakan kesamaan luas sebagai hubungan hasil kali panjang di sekitar sudut yang sama.",
+      "modules": [
+        11,
+        12
+      ],
+      "reuse": "link-only"
+    },
+    {
+      "id": "osnk-2024-9",
+      "competition": "OSN SMA",
+      "sourceId": "osnk-2024",
+      "sourceUrl": "https://mathcyber1997.com/osn-k-matematika-sma-2024-dasar/",
+      "edition": 2024,
+      "paper": "OSN-K SMA/MA",
+      "item": 9,
+      "title": "Faktorisasi dan sisa bagi",
+      "guidance": "Gunakan eksponen faktor prima untuk mendapatkan banyak pembagi yang ditentukan.",
+      "modules": [
+        2,
+        3
+      ],
+      "reuse": "link-only"
+    },
+    {
+      "id": "seamo-paper-e-3",
+      "competition": "SEAMO",
+      "sourceId": "seamo-paper-e",
+      "sourceUrl": "https://seamo.sgp1.digitaloceanspaces.com/images/resources/paper-E.pdf",
+      "edition": null,
+      "paper": "Paper E",
+      "item": 3,
+      "title": "Barisan jumlah bentuk",
+      "guidance": "Tulis selisih jumlah segitiga antar cincin, lalu bentuk rumus suku ke-n.",
+      "modules": [
+        8,
+        15
+      ],
+      "reuse": "link-only"
+    },
+    {
+      "id": "seamo-paper-e-5",
+      "competition": "SEAMO",
+      "sourceId": "seamo-paper-e",
+      "sourceUrl": "https://seamo.sgp1.digitaloceanspaces.com/images/resources/paper-E.pdf",
+      "edition": null,
+      "paper": "Paper E",
+      "item": 5,
+      "title": "Kongruensi dan urutan digit",
+      "guidance": "Nyatakan susunan digit dengan nilai tempat dan periksa keterbagian oleh 37.",
+      "modules": [
+        3,
+        4
+      ],
+      "reuse": "link-only"
+    },
+    {
+      "id": "seamo-paper-f-2",
+      "competition": "SEAMO",
+      "sourceId": "seamo-paper-f",
+      "sourceUrl": "https://seamo.sgp1.digitaloceanspaces.com/images/resources/paper-F.pdf",
+      "edition": null,
+      "paper": "Paper F",
+      "item": 2,
+      "title": "Garis bantu dan kesebangunan",
+      "guidance": "Buat garis bantu sejajar untuk mendapatkan perbandingan sebelum menerapkan trigonometri.",
+      "modules": [
+        10,
+        11
+      ],
+      "reuse": "link-only"
+    },
+    {
+      "id": "amo-mock-10-11-12-2",
+      "competition": "AMO",
+      "sourceId": "amo-mock-10-11-12",
+      "sourceUrl": "https://simcc.org/wp-content/uploads/2025/03/AMO-MOCK-UP-Grade-10-11-12.pdf",
+      "edition": null,
+      "paper": "Grade 10–12 Mock Test Paper Set 1",
+      "item": 2,
+      "title": "Pencacahan faktor kuadrat",
+      "guidance": "Hitung eksponen tiap faktor prima dalam hasil kali faktorial. Pilih eksponen genap pada setiap prima.",
+      "modules": [
+        2,
+        16
+      ],
+      "reuse": "link-only"
+    },
+    {
+      "id": "amo-mock-10-11-12-19",
+      "competition": "AMO",
+      "sourceId": "amo-mock-10-11-12",
+      "sourceUrl": "https://simcc.org/wp-content/uploads/2025/03/AMO-MOCK-UP-Grade-10-11-12.pdf",
+      "edition": null,
+      "paper": "Grade 10–12 Mock Test Paper Set 1",
+      "item": 19,
+      "title": "Panjang tali busur",
+      "guidance": "Gunakan tegak lurus diameter dan jarak titik potong dari pusat. Teorema Pythagoras memberi panjang setengah tali busur.",
+      "modules": [
+        10,
+        13
+      ],
+      "reuse": "link-only"
+    },
+    {
+      "id": "amo-mock-10-11-12-22",
+      "competition": "AMO",
+      "sourceId": "amo-mock-10-11-12",
+      "sourceUrl": "https://simcc.org/wp-content/uploads/2025/03/AMO-MOCK-UP-Grade-10-11-12.pdf",
+      "edition": null,
+      "paper": "Grade 10–12 Mock Test Paper Set 1",
+      "item": 22,
+      "title": "Maksimum jumlah akar",
+      "guidance": "Jumlah isi kedua akar tetap. Bandingkan jumlah akar dengan menguadratkan dan membatasi hasil kali.",
+      "modules": [
+        5,
+        9
+      ],
+      "reuse": "link-only"
+    },
+    {
+      "id": "osn-national-2024-1",
+      "competition": "OSN SMA",
+      "sourceId": "osn-national-2024",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2024_Indonesia_MO_Problems#Problem_1",
+      "edition": 2024,
+      "paper": "OSN Nasional 2024, Hari 1",
+      "item": 1,
+      "title": "Sistem persamaan akar",
+      "guidance": "Cari hubungan hasil kali dari kedua persamaan dengan menguadratkan setiap jumlah akar. Periksa kembali syarat domain.",
+      "modules": [
+        5,
+        7
+      ],
+      "reuse": "link-only"
+    },
+    {
+      "id": "osn-national-2024-2",
+      "competition": "OSN SMA",
+      "sourceId": "osn-national-2024",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2024_Indonesia_MO_Problems#Problem_2",
+      "edition": 2024,
+      "paper": "OSN Nasional 2024, Hari 1",
+      "item": 2,
+      "title": "Pangkat bilangan bulat dan pembuktian",
+      "guidance": "Gunakan faktorisasi prima untuk memeriksa kasus kecil. Untuk konstruksi, pecah target menurut kelas sisa.",
+      "modules": [
+        2,
+        3
+      ],
+      "reuse": "link-only"
+    }
+  ]
+}

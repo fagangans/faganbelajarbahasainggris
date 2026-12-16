@@ -1,5 +1,4 @@
-import { useEffect, useRef, useCallback, memo } from 'react';
-import { motion } from 'framer-motion';
+import { useCallback, memo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import LessonNode from './LessonNode';
 import SectionBanner from './SectionBanner';
@@ -46,16 +45,8 @@ const ConnectorLine = memo(({ from, to, color = '#e5e7eb', animated }) => {
 
 export default function LessonMap() {
   const navigate = useNavigate();
-  const { currentUnitId, completedUnits, unlockedUnits } = useGameStore();
-  const containerRef = useRef(null);
-  const currentRef = useRef(null);
+  const { completedUnits, unlockedUnits } = useGameStore();
   const allUnits = getAllUnits();
-
-  useEffect(() => {
-    if (currentRef.current) {
-      currentRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  }, [currentUnitId]);
 
   const handleNodeClick = useCallback((unit) => {
     navigate(`/lesson/${unit.id}`);
@@ -63,28 +54,23 @@ export default function LessonMap() {
 
   const containerWidth = 340;
 
-  // Pre-compute node positions
-  const nodePositions = allUnits.map((unit, i) => ({
-    unit,
-    x: getZigzagX(i, containerWidth),
-    y: i * VERTICAL_SPACING,
-  }));
-
-  const totalHeight = allUnits.length * VERTICAL_SPACING + 160;
-
-  // Build section boundaries
-  const sectionMap = {};
-  SECTION_DEFS.forEach(s => {
-    s.units.forEach(uid => { sectionMap[uid] = s; });
+  const sectionMap = new Map(SECTION_DEFS.flatMap(
+    (section) => section.units.map((unitId) => [unitId, section])
+  ));
+  const sectionStarts = SECTION_DEFS.map((section) => section.units[0]);
+  const nodePositions = allUnits.map((unit, index) => {
+    const section = sectionMap.get(unit.id);
+    const startsSection = section && section.units[0] === unit.id;
+    const bannersBefore = sectionStarts.filter((firstUnit) => firstUnit <= unit.id).length;
+    const y = index * VERTICAL_SPACING + bannersBefore * 148;
+    return { unit, section, startsSection, x: getZigzagX(index, containerWidth), y };
   });
+  const totalHeight = (nodePositions.at(-1)?.y ?? 0) + VERTICAL_SPACING;
 
-  // Track which sections have been rendered
-  const renderedSections = new Set();
 
   return (
     <div
-      ref={containerRef}
-      className="relative w-full overflow-y-auto overflow-x-hidden pb-24"
+      className="garuda-map relative w-full pb-24"
       style={{ maxWidth: containerWidth + 80, margin: '0 auto' }}
     >
       <div className="relative" style={{ height: totalHeight, width: '100%' }}>
@@ -92,7 +78,6 @@ export default function LessonMap() {
         {nodePositions.map((pos, i) => {
           if (i === 0) return null;
           const prev = nodePositions[i - 1];
-          const isUnlocked = unlockedUnits.includes(pos.unit.id);
           const prevCompleted = completedUnits.includes(prev.unit.id);
           return (
             <ConnectorLine
@@ -106,30 +91,30 @@ export default function LessonMap() {
         })}
 
         {/* Section banners and nodes */}
-        {nodePositions.map((pos, i) => {
-          const section = sectionMap[pos.unit.id];
-          const isFirstInSection = section && !renderedSections.has(section.id);
-          if (isFirstInSection) renderedSections.add(section.id);
-
-          const isCurrent = pos.unit.id === currentUnitId;
+        {nodePositions.map((pos) => {
+          const { section, startsSection } = pos;
 
           return (
             <div key={pos.unit.id}>
-              {isFirstInSection && (
+              {startsSection && (
+                <div className="garuda-map-margins" style={{ top: pos.y - 60 }} aria-hidden="true">
+                  <span>{section.id % 2 === 0 ? 'Aa' : '“'}</span>
+                  <span>{section.id % 2 === 0 ? '”' : 'Aa'}</span>
+                </div>
+              )}
+              {startsSection && (
                 <div
                   className="absolute w-full"
-                  style={{ top: pos.y - 80, left: 0, zIndex: 2 }}
+                  style={{ top: pos.y - 148, left: 0, zIndex: 2 }}
                 >
                   <SectionBanner
                     section={section}
-                    isActive={unlockedUnits.some(id => section.units.includes(id))}
                     isLocked={!unlockedUnits.some(id => section.units.includes(id))}
                   />
                 </div>
               )}
 
               <div
-                ref={isCurrent ? currentRef : null}
                 className="absolute"
                 style={{
                   left: pos.x,

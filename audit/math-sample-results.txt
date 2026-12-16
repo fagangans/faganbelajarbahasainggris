@@ -1,0 +1,17 @@
+Dua syarat pangkat sempurna: 98000
+Batas pada persamaan kuadrat modular: 10
+Satu pola pada dua basis: 6
+Pecahan dengan penyebut tepat: 20
+Penjumlahan pangkat modulo 25: 11
+Tiga blok yang dapat dipertukarkan: 76
+Dua persegi panjang: 1
+Membagi akar dengan selisih: 1
+Titik tetap iterasi: 7
+Tiga suku dengan dua selisih: 4
+Dua konstruksi kuadrat: 3.9999999999999964
+Kendala berbeda dari kuadrat: 32
+Ordinat setelah dua rotasi: -8
+Kaki proyeksi pada vektor: 10
+Panjang dari transformasi linear: 180
+Sudut diagonal pada balok: 2.4
+16 checks for stored answers and 7 parser cases passed.

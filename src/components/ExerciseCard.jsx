@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import DragDropQuestion from './DragDropQuestion';
 import { playCorrect, playWrong } from '../utils/audio';
@@ -8,28 +8,25 @@ function normalizeAnswer(str) {
   return str.toLowerCase().replace(/[.,!?;:'"]/g, '').trim().replace(/\s+/g, ' ');
 }
 
-export default function ExerciseCard({ question, onNext, onCorrect, onWrong, showHint, onHintUsed, questionNumber, totalQuestions }) {
+export default function ExerciseCard({ question, onNext, onCorrect, onWrong, onHintUsed, questionNumber, totalQuestions }) {
   const [selected, setSelected] = useState(null);
   const [inputVal, setInputVal] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [isCorrect, setIsCorrect] = useState(false);
   const [hintVisible, setHintVisible] = useState(false);
   const inputRef = useRef(null);
+  const submissionLock = useRef(false);
   const { spendGem } = useGameStore();
 
   useEffect(() => {
-    setSelected(null);
-    setInputVal('');
-    setSubmitted(false);
-    setIsCorrect(false);
-    setHintVisible(false);
     if (question.type === 'fill_blank') inputRef.current?.focus();
   }, [question]);
 
   useEffect(() => {
     function handleKey(e) {
+      if (e.repeat || e.defaultPrevented || e.target.closest?.("button, [role=button]")) return;
       if (submitted) {
-        if (e.key === 'Enter') onNext();
+        if (e.key === 'Enter') { e.preventDefault(); onNext(); }
         return;
       }
       if (question.type === 'multiple_choice' || question.type === 'error_correction') {
@@ -45,7 +42,7 @@ export default function ExerciseCard({ question, onNext, onCorrect, onWrong, sho
     }
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [question, selected, submitted, inputVal, onNext]);
+  });
 
   function handleSelect(option) {
     if (submitted) return;
@@ -53,9 +50,10 @@ export default function ExerciseCard({ question, onNext, onCorrect, onWrong, sho
   }
 
   function handleSubmit(forcedAnswer) {
-    if (submitted) return;
+    if (submitted || submissionLock.current) return;
     const answer = forcedAnswer ?? (question.type === 'fill_blank' ? inputVal : selected);
-    if (!answer) return;
+    if (!String(answer ?? '').trim()) return;
+    submissionLock.current = true;
 
     const correct = normalizeAnswer(String(answer)) === normalizeAnswer(String(question.answer));
     setIsCorrect(correct);
@@ -67,12 +65,12 @@ export default function ExerciseCard({ question, onNext, onCorrect, onWrong, sho
       onCorrect?.();
     } else {
       playWrong();
-      onWrong?.();
+      onWrong?.(answer);
     }
   }
 
   function handleRevealHint() {
-    if (hintVisible) return;
+    if (hintVisible || !question.hint.trim()) return;
     if (spendGem()) {
       setHintVisible(true);
       onHintUsed?.();
@@ -108,7 +106,7 @@ export default function ExerciseCard({ question, onNext, onCorrect, onWrong, sho
       </p>
 
       {/* Hint */}
-      {!submitted && (
+      {!submitted && Boolean(question.hint.trim()) && (
         <div className="mb-4">
           {hintVisible ? (
             <div className="flex items-start gap-2 p-3 bg-yellow-50 dark:bg-yellow-900/20 rounded-xl border border-yellow-200 dark:border-yellow-800">
@@ -134,7 +132,12 @@ export default function ExerciseCard({ question, onNext, onCorrect, onWrong, sho
             type="text"
             value={inputVal}
             onChange={(e) => setInputVal(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && handleSubmit()}
+            onKeyDown={(event) => {
+              if (event.key !== 'Enter') return;
+              event.preventDefault();
+              handleSubmit();
+            }}
+            aria-label="Your answer"
             placeholder="Type your answer…"
             className="flex-1 px-4 py-3 rounded-2xl border-2 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-white font-semibold focus:outline-none focus:border-blue-400 transition-colors"
           />
@@ -221,9 +224,9 @@ export default function ExerciseCard({ question, onNext, onCorrect, onWrong, sho
                 <span className="text-green-600 dark:text-green-400 font-bold">{question.answer}</span>
               </div>
             )}
-            <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-xl border border-blue-100 dark:border-blue-800">
+            {question.explanation && <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-xl border border-blue-100 dark:border-blue-800">
               <p className="text-sm text-blue-700 dark:text-blue-300 leading-relaxed">{question.explanation}</p>
-            </div>
+            </div>}
             <button
               onClick={onNext}
               className="w-full py-3 rounded-2xl bg-gradient-to-r from-blue-500 to-indigo-500 text-white font-bold hover:opacity-90 transition-opacity"
