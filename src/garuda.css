@@ -403,11 +403,10 @@
 }
 
 .garuda-section-photo img {
-  position: absolute;
-  top: -2%;
-  width: 210%;
-  height: auto;
-  max-width: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .garuda-map-collage {

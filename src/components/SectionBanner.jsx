@@ -1,10 +1,12 @@
 import { motion } from 'framer-motion';
 import { getSectionProgress } from '../utils/progress';
+import { sectionPhotos } from '../data/englishSectionPhotos';
 import useGameStore from '../store/useGameStore';
 
 export default function SectionBanner({ section, isLocked }) {
   const { completedUnits } = useGameStore();
   const progress = getSectionProgress(section.id, completedUnits);
+  const photo = sectionPhotos[section.id];
 
   return (
     <div
@@ -21,12 +23,13 @@ export default function SectionBanner({ section, isLocked }) {
       )}
 
       <div className="relative flex items-center gap-3">
-        {/* Notebook photograph: https://www.pexels.com/photo/733852/ */}
-        <span className="garuda-section-photo" aria-hidden="true">
-          <img src={`${import.meta.env.BASE_URL}garuda/notebook-photo.webp`} alt=""
-            width="420" height="280" loading="lazy" decoding="async"
-            style={{ left: `-${[34, 48, 60, 42][(section.id - 1) % 4]}%` }} />
-        </span>
+        {photo && (
+          <span className="garuda-section-photo" aria-hidden="true">
+            <img src={`${import.meta.env.BASE_URL}garuda/english-sections/${photo.file}`} alt=""
+              width="50" height="50" loading="lazy" decoding="async"
+              style={{ objectPosition: photo.position }} />
+          </span>
+        )}
         <div className="flex-1">
           <div className="text-xs font-bold text-white/70 uppercase tracking-widest">
             Section {section.id}
