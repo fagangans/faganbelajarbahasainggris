@@ -1,4 +1,5 @@
 import { LessonCircle } from './LessonNode';
+import { SectionBannerCard } from './SectionBanner';
 import { osnLevels, getLevelStatus } from '../utils/osnLevels';
 import { fields } from '../data/osnCurriculum';
 import { Link, useNavigate } from 'react-router-dom';
@@ -21,21 +22,17 @@ export default function OsnLevelMap({ progress, current }) {
             target="_blank" rel="noreferrer">Arsip modul ↗</a></p>
         </div>
       </header>
-      {sections.map((section) => {
+      {sections.map((section, index) => {
         const levels = osnLevels.filter((level) => level.questions[0].field === section.id);
         if (!levels.length) return null;
         const photo = `${photoDirectory}/${section.id === 'campuran' ? 'catatan' : section.id}.webp`;
         const complete = levels.filter((level) => getLevelStatus(level, progress) === 'completed').length;
         return (
           <section key={section.id} className="osn-path-section" aria-labelledby={`osn-level-${section.id}`}>
-            <header className="osn-path-band garuda-reveal">
-              <span className="garuda-section-photo" aria-hidden="true">
-                <img src={photo} alt="" width="50" height="50"
-                  loading="lazy" decoding="async" />
-              </span>
-              <h3 id={`osn-level-${section.id}`}>{section.title}</h3>
-              <span className="osn-path-count">{complete}/{levels.length} level</span>
-            </header>
+            <SectionBannerCard title={section.title} titleId={`osn-level-${section.id}`}
+              label={`Bidang ${index + 1}`} count={`${levels.length} level`}
+              progress={Math.round(100 * complete / levels.length)} progressLabel="selesai"
+              photo={photo} className="osn-progress-banner" />
             <ol className="osn-level-nodes">
               {levels.map((level, index) => {
                 const status = getLevelStatus(level, progress);

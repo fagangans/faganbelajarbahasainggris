@@ -5,7 +5,7 @@
   --g-muted: #68564d;
   --g-red: #842833;
   --g-line: #e1cfc0;
-  --course-button: #842833;
+  --course-button: #862b34;
   --course-button-hover: #681e29;
 }
 .dark .osn-studio {
@@ -487,4 +487,12 @@
   .osn-level-collage.is-left { right: calc(100% + 5px); }
   .osn-level-collage.is-right { left: calc(100% + 5px); }
   .osn-level-collage.garuda-map-collage { width: 42px; }
+}
+
+.osn-progress-banner .garuda-section-maroon {
+  background: var(--course-button);
+}
+
+@media (max-width: 400px) {
+  .osn-progress-banner { padding-inline: 13px; }
 }
