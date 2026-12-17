@@ -17,13 +17,15 @@ import { loadCloudProgress, mergeProgress } from './lib/syncProgress';
 import { getXpTheme } from './lib/xpTheme';
 
 const Osn = lazy(() => import('./pages/Osn'));
+const OsnLevel = lazy(() => import('./pages/OsnLevel'));
 
 function AppContent() {
   const location = useLocation();
   const { darkMode, xp } = useGameStore();
   const [workspaceExpanded, setWorkspaceExpanded] = useState(true);
 
-  const hideNav = location.pathname.startsWith('/exercise') || location.pathname.startsWith('/lesson/');
+  const hideNav = location.pathname.startsWith('/exercise') || location.pathname.startsWith('/lesson/') ||
+    /^\/osn\/level\/[^/]+\/(exercise|result)$/.test(location.pathname);
   const xpTheme = getXpTheme(xp);
 
   return (
@@ -40,6 +42,9 @@ function AppContent() {
             <Route path="/" element={<Navigate to="/english" replace />} />
             <Route path="/english" element={<Home />} />
             <Route path="/osn" element={<Suspense fallback={<p className="p-8" role="status">Memuat Matematika OSN…</p>}><Osn /></Suspense>} />
+            <Route path="/osn/level/:levelId" element={<Suspense fallback={<p className="p-8" role="status">Memuat materi…</p>}><OsnLevel /></Suspense>} />
+            <Route path="/osn/level/:levelId/exercise" element={<Suspense fallback={<p className="p-8" role="status">Memuat latihan…</p>}><OsnLevel screen="exercise" /></Suspense>} />
+            <Route path="/osn/level/:levelId/result" element={<Suspense fallback={<p className="p-8" role="status">Memuat hasil…</p>}><OsnLevel screen="result" /></Suspense>} />
             <Route path="/lessons" element={<Lessons />} />
             <Route path="/lesson/:id" element={<Lesson />} />
             <Route path="/exercise/:id/:mode" element={<Exercise />} />

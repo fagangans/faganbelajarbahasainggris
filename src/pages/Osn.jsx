@@ -1,24 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { exercises, fields } from '../data/osnCurriculum';
-import OsnLearningPath from '../components/OsnLearningPath';
+import OsnLevelMap from '../components/OsnLevelMap';
+import { Link, useSearchParams } from 'react-router-dom';
+import { osnLevels, readLevelProgress, getLevelStatus, readQuestionLog, recordQuestionResult } from '../utils/osnLevels';
 import { checkMathAnswer } from '../utils/mathAnswer';
 import lessons from '../data/osnLessons';
 import OsnSimulation from '../components/OsnSimulation';
 import OsnResources from '../components/OsnResources';
 import './osn.css';
 
-const archive = 'https://drive.google.com/drive/folders/1G5540uE1KtXsbGyOE3wtnCvYwKQpkGtM';
 const modes = [
-  ['materi', 'Peta belajar'], ['latihan', 'Latihan'], ['jurnal', 'Jurnal'], ['simulasi', 'Simulasi'], ['sumber', 'Sumber'],
+  ['materi', 'Peta belajar'], ['latihan', 'Bank soal'], ['jurnal', 'Jurnal'], ['simulasi', 'Simulasi'], ['sumber', 'Sumber'],
 ];
-
-function readLog() {
-  try {
-    return JSON.parse(localStorage.getItem('beltim-mat-v1')) || {};
-  } catch {
-    return {};
-  }
-}
 
 function needsReview(record) {
   return record?.review ?? Boolean(record?.errors && !record.done);
@@ -110,21 +103,24 @@ function PracticeQuestion({ item, onResult, onNext }) {
 }
 
 const units = exercises.filter((item) => item.module);
-const sections = [...fields, { id: 'campuran', title: 'Strategi dan simulasi', symbol: '✦', modules: 'MAT 19–20' }];
 
 export default function Osn() {
-  const [log, setLog] = useState(readLog);
-  const [mode, setMode] = useState('materi');
+  const [params, setParams] = useSearchParams();
+  const requestedMode = params.get('mode');
+  const mode = modes.some(([id]) => id === requestedMode) ? requestedMode : 'materi';
+  const [log, setLog] = useState(readQuestionLog);
+  const [progress] = useState(readLevelProgress);
+  const levelsDone = osnLevels.filter((entry) => getLevelStatus(entry, progress) === 'completed').length;
+  const current = osnLevels.find((entry) => getLevelStatus(entry, progress) === 'available') ?? osnLevels.at(-1);
+  function setMode(nextMode) {
+    setParams(nextMode === 'materi' ? {} : { mode: nextMode }, { replace: true });
+  }
   const [field, setField] = useState('semua');
   const [level, setLevel] = useState('semua');
   const [selected, setSelected] = useState(null);
   const [search, setSearch] = useState('');
   const [moduleFilter, setModuleFilter] = useState('semua');
   const workspace = useRef(null);
-  useEffect(() => { localStorage.setItem('beltim-mat-v1', JSON.stringify(log)); }, [log]);
-
-  const unitsDone = units.filter((unit) => log[unit.id]?.done).length;
-  const current = units.find((unit) => !log[unit.id]?.done) ?? units.at(-1);
   const completed = exercises.filter((item) => log[item.id]?.done).length;
   const review = exercises.filter((item) => needsReview(log[item.id]));
   const term = search.trim().toLocaleLowerCase('id');
@@ -158,18 +154,7 @@ export default function Osn() {
 
   function saveResult(correct, needsHelp) {
     setSelected(active.id);
-    setLog((previous) => {
-      const old = previous[active.id] ?? {};
-      return {
-        ...previous,
-        [active.id]: {
-          ...old,
-          done: Boolean(old.done || correct),
-          review: !correct || needsHelp,
-          errors: (old.errors ?? 0) + Number(!correct),
-        },
-      };
-    });
+    setLog(recordQuestionResult(active.id, correct, needsHelp));
   }
 
   return (
@@ -181,10 +166,10 @@ export default function Osn() {
             <h1>Matematika<br />OSN<span>.</span></h1>
             <p>Ikuti urutan unit, baca contoh singkat, lalu coba soal untuk menguji pemahamanmu.</p>
             <div className="osn-hero-actions">
-              <button type="button" onClick={() => openPractice(current.field, current.id)}>Lanjut latihan <span aria-hidden="true">↘</span></button>
+              <Link className="garuda-primary" to={`/osn/level/${current.id}`}>Lanjut latihan <span aria-hidden="true">→</span></Link>
               <button type="button" className="osn-map-link" onClick={() => open('materi')}>Lihat peta belajar</button>
             </div>
-            <p className="osn-current-unit">MAT {String(current.module).padStart(2, '0')} · {lessons[current.module - 1][0]}</p>
+            <p className="osn-current-unit">Level {current.number} · {current.title}</p>
           </div>
           <ModuloExplorer />
         </div>
@@ -192,7 +177,7 @@ export default function Osn() {
 
       <div className="garuda-shell">
         <dl className="osn-overview">
-          <div><dt>Unit selesai</dt><dd>{unitsDone}<small> / {units.length}</small></dd></div>
+          <div><dt>Level selesai</dt><dd>{levelsDone}<small> / {osnLevels.length}</small></dd></div>
           <div><dt>Soal diselesaikan</dt><dd>{completed}<small> / {exercises.length}</small></dd></div>
           <div><dt>Perlu diulang</dt><dd>{review.length}</dd></div>
         </dl>
@@ -202,8 +187,7 @@ export default function Osn() {
               <button key={id} type="button" aria-pressed={mode === id} onClick={() => setMode(id)}>{label}</button>
             ))}
           </nav>
-          {mode === 'materi' && <OsnLearningPath units={units} sections={sections} current={current}
-            log={log} archive={archive} onPractice={openPractice} onSimulate={() => open('simulasi')} />}
+          {mode === 'materi' && <OsnLevelMap progress={progress} current={current} />}
           {mode === 'latihan' && <section aria-labelledby="practice-title">
             <div className="osn-panel-heading">
               <div><h2 id="practice-title">Latihan soal</h2><p>Kerjakan dulu di kertas. Buka satu petunjuk saat buntu.</p></div>

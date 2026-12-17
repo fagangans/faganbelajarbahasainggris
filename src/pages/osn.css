@@ -260,3 +260,197 @@
 .osn-filters .osn-video-check { display: flex; align-items: center; gap: 8px; min-height: 44px; }
 .osn-video-check input[type='checkbox'] { width: 16px; min-height: auto; accent-color: var(--g-red); }
 .osn-video-count { margin-bottom: 10px; font-size: 13px; color: var(--g-muted); }
+
+.osn-level-map {
+  max-width: 42rem;
+  margin-inline: auto;
+}
+
+.osn-level-map .osn-path-section + .osn-path-section {
+  margin-top: 1.5rem;
+}
+
+.osn-level-nodes {
+  display: grid;
+  justify-items: center;
+  list-style: none;
+  padding: 1.5rem 0 1rem;
+  margin: 0;
+}
+
+.osn-level-node {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  min-height: 116px;
+  width: 96px;
+  transform: translateX(var(--osn-level-offset));
+}
+
+.osn-level-node button {
+  z-index: 1;
+}
+
+.osn-level-node button:focus-visible {
+  outline: 2px solid #8f2843;
+  outline-offset: 6px;
+  border-radius: 2rem;
+}
+
+.osn-level-node .osn-circle-open {
+  background: #8f2843;
+  border-color: #682036;
+}
+
+.osn-level-node [aria-current] .osn-circle-open {
+  animation: osn-unlock 360ms ease-out;
+}
+
+@keyframes osn-unlock {
+  from { filter: brightness(1.5); }
+}
+
+.osn-level-line {
+  position: absolute;
+  top: 36px;
+  left: calc(50% - 80px);
+  pointer-events: none;
+}
+
+.osn-level-line path {
+  fill: none;
+  stroke: #d6bbb2;
+  stroke-width: 2;
+}
+
+.osn-level-line .osn-level-line-completed {
+  stroke: #a14059;
+  stroke-width: 3;
+  stroke-dasharray: 8 4;
+}
+
+.osn-level-prep, .osn-level-exercise {
+  max-width: 48rem;
+  min-width: 0;
+  padding-block: clamp(1.5rem, 5vw, 4rem);
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  color: #37242a;
+}
+
+.osn-level-prep h1, .osn-level-summary h1 {
+  font: 500 clamp(2.2rem, 6vw, 4rem)/1.03 Newsreader, Georgia, serif;
+  margin: 0;
+}
+
+.osn-level-prep h2, .osn-level-question h2 {
+  font: 500 clamp(1.5rem, 4vw, 2.2rem)/1.1 Newsreader, Georgia, serif;
+  margin-block: .25rem .75rem;
+}
+
+.osn-level-prep > .garuda-primary,
+.osn-level-exercise > .osn-inline-link {
+  justify-self: start;
+}
+
+.osn-level-prep .osn-question, .osn-level-exercise .osn-question {
+  background: #fff9f0;
+  color: #37242a;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.osn-level-prep .osn-question p, .osn-level-exercise .osn-question p {
+  margin-block: .5rem;
+}
+
+.osn-module-select, .osn-timer-fields label {
+  display: grid;
+  gap: .35rem;
+}
+
+.osn-module-select select, .osn-timer-fields input, .osn-level-question .osn-answer-form > input {
+  min-width: 0;
+  width: 100%;
+  padding: .65rem .75rem;
+  background: white;
+  color: #37242a;
+  border: 1px solid #b59b93;
+  border-radius: .4rem;
+}
+
+.osn-timer-form, .osn-level-question .osn-answer-form {
+  display: grid;
+  gap: .85rem;
+}
+
+.osn-timer-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 6rem));
+  gap: .75rem;
+}
+
+.osn-timer-form .garuda-primary, .osn-level-question button {
+  justify-self: start;
+}
+
+.osn-exercise-header {
+  display: grid;
+  grid-template-columns: max-content minmax(4rem, 1fr) max-content;
+  align-items: center;
+  gap: clamp(.5rem, 3vw, 1.25rem);
+}
+
+.osn-exercise-header progress {
+  width: 100%;
+  accent-color: #8f2843;
+}
+
+.osn-clock {
+  font-variant-numeric: tabular-nums;
+}
+
+.osn-level-question .osn-correct {
+  background: #e7f2df;
+  color: #244324;
+}
+
+.osn-level-question .osn-incorrect {
+  background: #f8e1e6;
+  color: #73243e;
+}
+
+.osn-level-question .osn-unit-example {
+  margin-block: 1rem;
+}
+
+.osn-level-archives > li + li {
+  margin-top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .osn-level-node [aria-current] .osn-circle-open {
+    animation: none;
+  }
+}
+
+.osn-hero-actions .garuda-primary {
+  background: #fff5e8;
+  color: #70232e;
+  text-decoration: none;
+  padding: 9px 14px;
+}
+
+.osn-level-prep, .osn-level-exercise {
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+}
+
+.dark .osn-level-prep, .dark .osn-level-exercise,
+.dark .osn-level-prep .osn-question, .dark .osn-level-exercise .osn-question {
+  color: var(--g-ink);
+}
+
+.dark .osn-level-prep .osn-question, .dark .osn-level-exercise .osn-question {
+  background: var(--g-surface);
+}

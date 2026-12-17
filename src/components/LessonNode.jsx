@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { getNodeType } from '../utils/progress';
 import useGameStore from '../store/useGameStore';
 
@@ -13,15 +13,19 @@ const NODE_COLORS = [
 
 export default function LessonNode({ unit, onClick, style }) {
   const { completedUnits, unlockedUnits, unitStars, currentUnitId } = useGameStore();
-  const isCompleted = completedUnits.includes(unit.id);
-  const isUnlocked = unlockedUnits.includes(unit.id);
-  const isCurrent = unit.id === currentUnitId;
+  return <LessonCircle unit={unit} onClick={onClick} style={style}
+    isCompleted={completedUnits.includes(unit.id)} isUnlocked={unlockedUnits.includes(unit.id)}
+    isCurrent={unit.id === currentUnitId} stars={unitStars[unit.id] ?? 0} />;
+}
+
+export function LessonCircle({ unit, onClick, style, isCompleted, isUnlocked, isCurrent,
+  stars = 0, math = false }) {
+  const reducedMotion = useReducedMotion();
   const isLocked = !isUnlocked;
-  const stars = unitStars[unit.id] ?? 0;
-  const nodeType = getNodeType(unit.id);
+  const nodeType = math ? 'lesson' : getNodeType(unit.id);
 
   const colorIdx = (unit.id - 1) % NODE_COLORS.length;
-  const color = NODE_COLORS[colorIdx];
+  const color = math ? { glow: '#a14059', bg: 'osn-circle-open', border: '' } : NODE_COLORS[colorIdx];
 
   const nodeSize = 72;
 
@@ -55,11 +59,12 @@ export default function LessonNode({ unit, onClick, style }) {
     <motion.button
       type="button"
       disabled={isLocked}
+      aria-label={math ? `Level ${unit.id}: ${unit.title}, ${isLocked ? 'terkunci' : isCompleted ? 'selesai' : 'tersedia'}` : undefined}
       aria-current={isCurrent ? "step" : undefined}
       style={style}
       className="flex flex-col items-center cursor-pointer select-none"
       onClick={() => !isLocked && onClick(unit)}
-      whileTap={!isLocked ? { scale: 0.92 } : {}}
+      whileTap={!isLocked && !reducedMotion ? { scale: 0.92 } : {}}
     >
       <motion.div
         className={`relative rounded-full border-4 flex items-center justify-center font-extrabold text-white shadow-lg
@@ -76,16 +81,12 @@ export default function LessonNode({ unit, onClick, style }) {
             : '0 4px 15px rgba(0,0,0,0.15)',
         }}
         animate={
-          isCurrent && !isCompleted
-            ? { y: [0, -8, 0] }
-            : isCompleted
-            ? {}
-            : {}
+          isCurrent && !isCompleted && !reducedMotion ? { y: [0, -8, 0] } : {}
         }
         transition={isCurrent ? { duration: 2, repeat: Infinity, ease: 'easeInOut' } : {}}
       >
         {/* Glow ring for current */}
-        {isCurrent && !isCompleted && (
+        {isCurrent && !isCompleted && !reducedMotion && (
           <motion.div
             className="absolute inset-0 rounded-full"
             style={{ border: `3px solid ${color.glow}` }}
@@ -99,7 +100,7 @@ export default function LessonNode({ unit, onClick, style }) {
         </span>
 
         {/* Stars overlay for completed */}
-        {isCompleted && (
+        {isCompleted && !math && (
           <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 flex gap-0.5">
             {[1, 2, 3].map((i) => (
               <span key={i} className={`text-xs ${i <= stars ? 'text-yellow-300' : 'text-white/30'}`}>★</span>
