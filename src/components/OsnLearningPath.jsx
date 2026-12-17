@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import lessons from '../data/osnLessons';
 import { proofs } from '../data/osnProofs';
 import OsnProofOrder from './OsnProofOrder';
-import { UnitVideos } from './OsnResources';
+import { UnitResources } from './OsnResources';
 import StudyOrnament from './StudyOrnament';
 
 export default function OsnLearningPath({ units, sections, current, log, archive, onPractice, onSimulate }) {
@@ -71,7 +71,7 @@ export default function OsnLearningPath({ units, sections, current, log, archive
         </nav>
         {phase === 'konsep' && <p>{concept}</p>}
         {phase === 'contoh' && <div className="osn-unit-example"><strong>Contoh singkat</strong><p>{example}</p></div>}
-        {phase === 'contoh' && <UnitVideos module={selected.module} />}
+        {phase === 'contoh' && <UnitResources module={selected.module} />}
         {phase === 'bukti' && proof && <OsnProofOrder key={selected.id} proof={proof} />}
         <div className="osn-unit-actions">
           <button type="button" className="garuda-primary" onClick={() => {

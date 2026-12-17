@@ -20,3 +20,9 @@
 Katalog memuat 13 sumber, 11 nomor soal dengan analisis keterampilan, dan 22 video yang mencakup MAT 01–18 sebagai kandidat. Semua video memiliki cuplikan angka tayangan dari indeks pihak ketiga dengan tanggal pemeriksaan. Angka ini membantu mengurutkan kandidat yang sebanding dan tidak membuktikan peringkat seluruh YouTube.
 
 Astra menilai 24 kandidat, termasuk 20 yang ada dalam katalog. Ada 10 rekomendasi di katalog. Dasar penilaian meliputi empat transkrip resmi, lima deskripsi penerbit, dan satu cuplikan transkrip beserta ringkasan pihak ketiga. MAT 01, 06, 09, dan 10 masih memerlukan rekomendasi dengan bukti isi yang memadai. Playback YouTube langsung tidak tersedia selama audit. Lihat `video-review.md` dan `research-osn.md` untuk detail.
+
+## Pembaruan setelah checkpoint pagi
+
+Checkpoint awal 83e1223 dipertahankan. Penilaian lanjutan menutup empat celah rekomendasi video pada MAT 01, 06, 09, dan 10. Katalog kini memuat 24 video, termasuk 15 pendamping yang mencakup MAT 01–18. Bukti tambahan berasal dari deskripsi dan penanda bab penerbit, dengan batasan yang dicatat di audit video. Tanggal tayangan merupakan waktu snapshot indeks. Bank soal dan audit English awal tidak diulang.
+
+Halaman Sumber sekarang memisahkan kandidat dan rekomendasi per modul, mencantumkan bukti yang dapat dibuka, dan menunjukkan bacaan pendamping untuk empat unit yang ditinjau. Pemeriksaan perubahan menggunakan validasi cakupan modul dan uji browser untuk filter serta panel materi.

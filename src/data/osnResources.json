@@ -722,6 +722,52 @@
       "checkedAt": "2026-12-16T18:44:48.221Z",
       "views": 218611,
       "viewsSourceUrl": "https://socialcounts.org/youtube-video-live-view-count/0KjG8Pg6LGk"
+    },
+    {
+      "id": "cgtuNOdXbkc",
+      "videoId": "cgtuNOdXbkc",
+      "url": "https://www.youtube.com/watch?v=cgtuNOdXbkc",
+      "moduleIds": [
+        "MAT09"
+      ],
+      "modules": [
+        9
+      ],
+      "title": "Art of Problem Solving: Using the AM-GM Inequality",
+      "youtubeTitle": "Art of Problem Solving: Using the AM-GM Inequality",
+      "channel": "Art of Problem Solving",
+      "channelUrl": "https://www.youtube.com/channel/UCHZwMwa96o5gwBmVaIj_zVA",
+      "language": "en",
+      "level": "Menengah",
+      "description": "Penerapan AM–GM pada soal geometri.",
+      "publishedAt": "2025-01-09T23:54:40.000Z",
+      "views": 6723,
+      "checkedAt": "2026-12-16T18:44:48.506Z",
+      "viewsSourceUrl": "https://socialcounts.org/youtube-video-live-view-count/cgtuNOdXbkc",
+      "sourceUrl": "https://www.youtube.com/watch?v=cgtuNOdXbkc"
+    },
+    {
+      "id": "761hfebMQEM",
+      "videoId": "761hfebMQEM",
+      "url": "https://www.youtube.com/watch?v=761hfebMQEM",
+      "moduleIds": [
+        "MAT10"
+      ],
+      "modules": [
+        10
+      ],
+      "title": "Geometry Tutorial #2 -Angle Chasing (Practice)",
+      "youtubeTitle": "Geometry Tutorial #2 -Angle Chasing (Practice)",
+      "channel": "little fermat",
+      "channelUrl": "https://www.youtube.com/@littlefermat",
+      "language": "en",
+      "level": "Lanjutan",
+      "description": "Latihan sudut melalui garis bantu dan soal dari beberapa olimpiade.",
+      "publishedAt": "2024-10-11T13:04:11.000Z",
+      "views": 8143,
+      "checkedAt": "2026-12-16T18:44:47.164Z",
+      "viewsSourceUrl": "https://socialcounts.org/youtube-video-live-view-count/761hfebMQEM",
+      "sourceUrl": "https://www.youtube.com/watch?v=761hfebMQEM"
     }
   ],
   "problems": [

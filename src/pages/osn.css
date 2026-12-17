@@ -256,3 +256,7 @@
 @media (max-width: 760px) { .osn-resource-list { grid-template-columns: minmax(0, 1fr); } }
 .osn-filters label { min-width: 0; max-width: 100%; }
 .osn-filters select, .osn-filters input { min-width: 0; width: 100%; }
+
+.osn-filters .osn-video-check { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.osn-video-check input[type='checkbox'] { width: 16px; min-height: auto; accent-color: var(--g-red); }
+.osn-video-count { margin-bottom: 10px; font-size: 13px; color: var(--g-muted); }

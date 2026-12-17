@@ -130,3 +130,16 @@ Isi pelajaran belum dapat diperiksa. Pemetaan modul mengikuti usulan awal. [Tran
 ### [7DoLE4SrBQg](https://www.youtube.com/watch?v=7DoLE4SrBQg) · Tunda · MAT 1
 
 Isi pelajaran belum dapat diperiksa. Pemetaan modul mengikuti usulan awal. [Transkrip Glasp tidak tersedia tanpa masuk akun](https://glasp.co/youtube/7DoLE4SrBQg).
+
+## Kelanjutan setelah checkpoint 83e1223
+
+| Modul | Pilihan baru | Bukti yang dipakai |
+| --- | --- | --- |
+| MAT 01 | [Mathologer · Paritas permutasi](https://www.youtube.com/watch?v=rUiulWItECQ) | Bab penerbit merinci inversi, pertukaran yang membalik paritas, dan teka-teki 15 ubin. Visualizer resmi menunjukkan jumlah inversi dan perubahannya saat elemen ditukar. |
+| MAT 06 | [Hazel Joy Shi · Vieta pada soal PMO](https://www.youtube.com/watch?v=M53VPK1ZnuI) | Deskripsi penerbit secara eksplisit menyebut jumlah dan hasil kali akar kuadrat untuk menyelesaikan soal PMO. |
+| MAT 09 | [Art of Problem Solving · Using the AM-GM Inequality](https://www.youtube.com/watch?v=cgtuNOdXbkc) | Deskripsi penerbit menyatakan penggunaan AM–GM pada soal geometri. Video pengantar mean tetap tampil sebagai kandidat. |
+| MAT 10 | [little fermat · Angle Chasing Theory](https://www.youtube.com/watch?v=8ZECzA4zb8c) dan [Practice](https://www.youtube.com/watch?v=761hfebMQEM) | Bab penerbit mengidentifikasi segi empat tali busur, garis singgung, dan soal latihan tertentu dari IMO Shortlist, Kanada, serta IMO. |
+
+Kelima video ini merupakan pendamping. Penilaian lanjutan memakai deskripsi dan daftar bab penerbit yang diindeks SocialCounts. Tidak ada klaim menonton penuh, verifikasi transkrip, atau penilaian kualitas setiap langkah video dalam putaran ini. Latihan yang disebut pada ringkasan situs merupakan saran penerapan.
+
+Katalog sekarang memuat 24 video dengan tanggal snapshot tayangan. Sebanyak 15 direkomendasikan dan meliputi MAT 01–18. MAT 19–20 tetap memakai jalur strategi dan simulasi. Semua empat unit yang ditinjau ulang juga mempunyai rujukan tertulis yang dapat diakses langsung.
