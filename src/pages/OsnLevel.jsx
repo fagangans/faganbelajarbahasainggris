@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { osnLevels, readLevelProgress, writeLevelProgress, getLevelStatus,
-  startLevel, submitLevelAnswer, recordQuestionResult } from '../utils/osnLevels';
+  startLevel, nextTurn, scoreLabel, submitLevelAnswer, recordQuestionResult } from '../utils/osnLevels';
 import { checkMathAnswer } from '../utils/mathAnswer';
 import lessons from '../data/osnLessons';
 import OsnStudy from '../components/OsnStudy';
@@ -16,7 +16,7 @@ function Preparation({ level, progress }) {
   const [module, setModule] = useState(level.units[0]);
   const result = progress.results[level.id];
   const session = progress.sessions[level.id];
-  const hasResume = session && session.completedAt === null && Object.keys(session.answers).length < level.questions.length;
+  const hasResume = Boolean(nextTurn(level, session));
   const duration = 3600 * Number(hours) + 60 * Number(minutes) + Number(seconds);
 
   function enter(event) {
@@ -58,6 +58,7 @@ function Preparation({ level, progress }) {
       {hasResume ? <Link className="garuda-primary" to={`/osn/level/${level.id}/exercise`}>Lanjutkan latihan →</Link> :
         <form className="osn-question osn-timer-form" onSubmit={enter}>
           <h2>Persiapan latihan</h2>
+          <p>Kerjakan 8 soal. Soal yang salah atau kamu tandai “Belum tahu” bisa dicoba sekali lagi di akhir. Setiap soal yang benar bernilai satu poin, termasuk saat mengulang.</p>
           <label><input type="checkbox" checked={timer} onChange={(event) => setTimer(event.target.checked)} /> Atur timer</label>
           {timer && <div className="osn-timer-fields">
             {[['Jam', hours, setHours, 23], ['Menit', minutes, setMinutes, 59], ['Detik', seconds, setSeconds, 59]].map(([label, value, setValue, max]) =>
@@ -88,9 +89,11 @@ function Timer({ expiresAt }) {
   </span> : <p className="osn-clock" role="status">Waktu habis. Kamu bisa lanjut mengerjakan.</p>;
 }
 
-function Question({ item, saved, onCheck, onNext, final }) {
+function Question({ item, saved, onCheck, onNext, nextLabel, first }) {
   const [answer, setAnswer] = useState('');
-  const [hints, setHints] = useState(0);
+  const limit = first ? item.hints.length : item.hints.length - 1;
+  const [hints, setHints] = useState(first ? Math.min(limit, first.hintsUsed + 1) : 0);
+  const deferred = saved && !saved.correct && !first;
   const [invalid, setInvalid] = useState(false);
   const continueButton = useRef(null);
 
@@ -111,29 +114,37 @@ function Question({ item, saved, onCheck, onNext, final }) {
     <article className="osn-question osn-level-question">
       <p className="osn-eyebrow">MAT {String(item.unit).padStart(2, '0')} · {item.level === 'dasar' ? 'Pemanasan' : 'Lanjutan'}</p>
       <h2>{item.title}</h2>
+      {first && <p>Kesempatan terakhir · {first.skipped ? 'Tadi kamu memilih “Belum tahu”.' : `Jawaban sebelumnya ${first.answer} belum tepat.`}</p>}
       <p className="osn-prompt">{item.prompt}</p>
       <p className="osn-credit">{item.origin ?? 'Soal latihan GrammarQuest'}</p>
       {item.hints.slice(0, saved?.hintsUsed ?? hints).map((hint, index) =>
         <p className="osn-hint" key={index}><strong>Petunjuk {index + 1}</strong> {hint}</p>)}
       {saved ? <>
         <p role="status" className={`osn-feedback ${saved.correct ? 'osn-correct' : 'osn-incorrect'}`}>
-          {saved.correct ? 'Jawaban benar.' : 'Belum tepat. Soal masuk jurnal.'}
+          {saved.correct ? 'Jawaban benar. +1 poin' : deferred
+            ? (saved.skipped ? 'Soal ditunda.' : 'Belum tepat.') + ' Coba lagi di putaran kedua.'
+            : (saved.skipped ? 'Belum terjawab.' : 'Belum tepat.') + ' 0 poin. Soal masuk jurnal.'}
         </p>
-        <div className="osn-unit-example"><strong>Pembahasan</strong>
-          <p>Jawabanmu: {saved.answer} · Jawaban benar: {item.answer}</p>
+        {!deferred && <div className="osn-unit-example"><strong>Pembahasan</strong>
+          <p>Jawabanmu: {saved.skipped ? 'Belum tahu' : saved.answer} · Jawaban benar: {item.answer}</p>
           <p>{item.solution}</p>
-        </div>
+        </div>}
         <button ref={continueButton} className="garuda-primary" type="button" onClick={onNext}>
-          {final ? 'Lihat hasil' : 'Lanjut'} →
+          {nextLabel} →
         </button>
       </> : <form className="osn-answer-form" onSubmit={check}>
         <label htmlFor="osn-level-answer">Jawaban angka</label>
         <input id="osn-level-answer" type="text" autoComplete="off" required placeholder="Contoh: 3/4"
           value={answer} aria-invalid={invalid} onChange={(event) => { setAnswer(event.target.value); setInvalid(false); }} />
         {invalid && <p role="alert">Masukkan bilangan bulat, desimal, atau pecahan.</p>}
-        <button className="osn-text-button" type="button" disabled={hints >= item.hints.length}
-          onClick={() => setHints((count) => count + 1)}>Buka petunjuk ({hints}/{item.hints.length})</button>
-        <button type="submit" className="garuda-primary" disabled={!answer.trim()}>Periksa</button>
+        <button className="osn-text-button" type="button" disabled={hints >= limit}
+          onClick={() => setHints((count) => count + 1)}>Buka petunjuk ({hints}/{limit})</button>
+        <div>
+          <button type="submit" className="garuda-primary" disabled={!answer.trim()}>Periksa</button>
+          <button type="button" className="osn-text-button"
+            onClick={() => onCheck({ answer: '', correct: false, skipped: true, hintsUsed: hints })}>Belum tahu</button>
+        </div>
+        <small>{first ? '“Belum tahu” membuka pembahasan dan memberi 0 poin.' : '“Belum tahu” menunda soal ini ke putaran kedua.'}</small>
       </form>}
     </article>
   );
@@ -143,21 +154,27 @@ function Exercise({ level, initialProgress, showResult }) {
   const [progress, setProgress] = useState(initialProgress);
   const session = progress.sessions[level.id];
   const result = progress.results[level.id];
-  const [index, setIndex] = useState(() => level.questions.findIndex((item) => !session?.answers[item.id]));
+  const [turn, setTurn] = useState(() => nextTurn(level, session));
   const navigate = useNavigate();
   const questionHeader = useRef(null);
-  const item = level.questions[index];
-  const checked = session?.answers ?? {};
+  const item = turn && level.questions[turn.index];
+  const entry = item && session.answers[item.id];
+  const saved = turn?.retry && !entry?.first ? null : entry;
+  const upcoming = nextTurn(level, session);
   const next = osnLevels[level.number];
 
   function onCheck(answer) {
     const latest = readLevelProgress();
-    if (latest.sessions[level.id]?.answers[item.id]) {
-      setProgress(latest);
+    if (latest.sessions[level.id]?.startedAt !== session.startedAt) {
+      navigate(`/osn/level/${level.id}`, { replace: true });
       return;
     }
-    const updated = submitLevelAnswer(latest, level.id, item.id, answer);
-    if (updated === latest) return;
+    const updated = submitLevelAnswer(latest, level.id, item.id, { ...answer, retry: turn.retry });
+    if (updated === latest) {
+      setProgress(latest);
+      setTurn(nextTurn(level, latest.sessions[level.id]));
+      return;
+    }
     writeLevelProgress(updated);
     recordQuestionResult(item.id, answer.correct, answer.hintsUsed > 0);
     setProgress(updated);
@@ -168,7 +185,8 @@ function Exercise({ level, initialProgress, showResult }) {
       <Link to="/osn" className="osn-inline-link">← Peta belajar</Link>
       <article className="osn-question osn-level-summary">
         <p className="osn-eyebrow">Level {level.number} selesai</p>
-        <h1>{result.score} dari {result.total} benar</h1>
+        <h1>{scoreLabel(result)}</h1>
+        <p>{Object.values(result.answers).filter(a => a.correct && !a.first).length} benar langsung · {Object.values(result.answers).filter(a => a.correct && a.first).length} benar saat mengulang · {result.total - result.score} belum benar</p>
         <p>{next ? `Level ${next.number} sudah terbuka.` : 'Semua level sudah kamu lewati.'}</p>
         <div className="osn-unit-actions">
           {next && <Link className="garuda-primary" to={`/osn/level/${next.id}`}>Ke level {next.number} →</Link>}
@@ -181,9 +199,9 @@ function Exercise({ level, initialProgress, showResult }) {
   if (!session || !item || showResult) return <Navigate to={`/osn/level/${level.id}`} replace />;
 
   function advance() {
-    if (index === level.questions.length - 1) navigate(`/osn/level/${level.id}/result`, { replace: true });
+    if (!upcoming) navigate(`/osn/level/${level.id}/result`, { replace: true });
     else {
-      setIndex(index + 1);
+      setTurn(upcoming);
       questionHeader.current?.focus();
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
@@ -193,12 +211,14 @@ function Exercise({ level, initialProgress, showResult }) {
     <main className="garuda-shell osn-level-exercise">
       <header ref={questionHeader} tabIndex={-1} className="osn-exercise-header">
         <Link to="/osn" className="osn-inline-link" aria-label="Keluar ke peta belajar">× <span>Keluar</span></Link>
-        <progress aria-label="Progres latihan" max={level.questions.length} value={Object.keys(checked).length} />
-        <span>Soal {index + 1}/{level.questions.length}</span>
+        <progress aria-label="Progres latihan" max={turn.size} value={turn.position + Number(Boolean(saved))} />
+        <span>{turn.retry ? 'Ulang' : 'Soal'} {turn.position + 1}/{turn.size}</span>
       </header>
       <Timer expiresAt={session.expiresAt} />
-      <Question key={item.id} item={item} saved={checked[item.id]} onCheck={onCheck} onNext={advance}
-        final={index === level.questions.length - 1} />
+      {turn.retry && <p className="osn-eyebrow">Putaran kedua · Soal nomor {turn.index + 1}</p>}
+      <Question key={item.id + turn.retry} item={item} saved={saved} first={turn.retry ? entry.first ?? entry : null}
+        onCheck={onCheck} onNext={advance}
+        nextLabel={!upcoming ? 'Lihat hasil' : !turn.retry && upcoming.retry ? 'Mulai putaran kedua' : 'Lanjut'} />
     </main>
   );
 }

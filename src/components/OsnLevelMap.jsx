@@ -1,6 +1,6 @@
 import { LessonCircle } from './LessonNode';
 import { SectionBannerCard } from './SectionBanner';
-import { osnLevels, getLevelStatus } from '../utils/osnLevels';
+import { osnLevels, getLevelStatus, scoreLabel } from '../utils/osnLevels';
 import { fields } from '../data/osnCurriculum';
 import { Link, useNavigate } from 'react-router-dom';
 
@@ -37,6 +37,7 @@ export default function OsnLevelMap({ progress, current }) {
             </div>
             <ol className="osn-level-nodes">
               {levels.map((level, index) => {
+                const result = progress.results[level.id];
                 const status = getLevelStatus(level, progress);
                 const x = offsets[index % offsets.length];
                 const nextX = offsets[(index + 1) % offsets.length];
@@ -58,7 +59,7 @@ export default function OsnLevelMap({ progress, current }) {
                       </div>
                     )}
                     <div className="osn-level-button garuda-reveal">
-                      <LessonCircle math unit={{ id: level.number, title: level.title, category: `Level ${level.number}` }}
+                      <LessonCircle math score={result && scoreLabel(result)} unit={{ id: level.number, title: level.title, category: `Level ${level.number}` }}
                         isUnlocked={status !== 'locked'} isCompleted={status === 'completed'}
                         isCurrent={current.id === level.id}
                         onClick={() => navigate(`/osn/level/${level.id}`)} />

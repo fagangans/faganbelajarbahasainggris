@@ -116,13 +116,29 @@ export function startLevel(progress, levelId, { restart = false, durationSeconds
   return { ...progress, sessions: { ...progress.sessions, [levelId]: session } };
 }
 
+export function nextTurn(level, session) {
+  if (!session || session.completedAt !== null) return null;
+  const answers = session.answers;
+  const index = level.questions.findIndex(({ id }) => !answers[id]);
+  if (index !== -1) return { index, retry: false, position: index, size: level.questions.length };
+
+  const misses = level.questions.filter(({ id }) => answers[id].first || !answers[id].correct);
+  const position = misses.findIndex(({ id }) => !answers[id].first);
+  if (position === -1) return null;
+  return { index: level.questions.indexOf(misses[position]), retry: true, position, size: misses.length };
+}
+
+export function scoreLabel({ score, total }) {
+  return `${score}/${total} · ${(100 * score / total).toLocaleString('id-ID')}%`;
+}
+
 export function finishLevel(progress, levelId, { now = Date.now() } = {}) {
   const level = levelsById.get(levelId);
   const session = progress.sessions[levelId];
   if (!level || !session || session.completedAt !== null) return progress;
 
   const total = level.questions.length;
-  if (Object.keys(session.answers).length !== total) return progress;
+  if (nextTurn(level, session)) return progress;
 
   const timedOut = session.expiresAt !== null && now >= session.expiresAt;
   const answers = { ...session.answers };
@@ -134,14 +150,17 @@ export function finishLevel(progress, levelId, { now = Date.now() } = {}) {
   };
 }
 
-export function submitLevelAnswer(progress, levelId, questionId, { correct, answer, hintsUsed = 0, now = Date.now() }) {
+export function submitLevelAnswer(progress, levelId, questionId, { correct, answer, hintsUsed = 0, skipped = false, retry = false, now = Date.now() }) {
   const level = levelsById.get(levelId);
   const session = progress.sessions[levelId];
   if (!level || !session || session.completedAt !== null) return progress;
-  const next = level.questions.find(({ id }) => !Object.hasOwn(session.answers, id));
-  if (next?.id !== questionId || typeof correct !== 'boolean') return progress;
+  const turn = nextTurn(level, session);
+  if (!turn || turn.retry !== retry || level.questions[turn.index].id !== questionId ||
+      typeof correct !== 'boolean' || (skipped && correct)) return progress;
 
-  const answers = { ...session.answers, [questionId]: { correct, answer, hintsUsed } };
+  const entry = { correct, answer, hintsUsed, skipped };
+  if (retry) entry.first = session.answers[questionId];
+  const answers = { ...session.answers, [questionId]: entry };
   const updated = { ...progress, sessions: { ...progress.sessions, [levelId]: { ...session, answers } } };
   return finishLevel(updated, levelId, { now });
 }

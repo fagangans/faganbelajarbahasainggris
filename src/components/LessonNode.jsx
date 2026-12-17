@@ -19,7 +19,7 @@ export default function LessonNode({ unit, onClick, style }) {
 }
 
 export function LessonCircle({ unit, onClick, style, isCompleted, isUnlocked, isCurrent,
-  stars = 0, math = false }) {
+  stars = 0, math = false, score }) {
   const reducedMotion = useReducedMotion();
   const isLocked = !isUnlocked;
   const nodeType = math ? 'lesson' : getNodeType(unit.id);
@@ -59,7 +59,7 @@ export function LessonCircle({ unit, onClick, style, isCompleted, isUnlocked, is
     <motion.button
       type="button"
       disabled={isLocked}
-      aria-label={math ? `Level ${unit.id}: ${unit.title}, ${isLocked ? 'terkunci' : isCompleted ? 'selesai' : 'tersedia'}` : undefined}
+      aria-label={math ? `Level ${unit.id}: ${unit.title}, ${isLocked ? 'terkunci' : isCompleted ? `selesai, nilai ${score}` : 'tersedia'}` : undefined}
       aria-current={isCurrent ? "step" : undefined}
       style={style}
       className="flex flex-col items-center cursor-pointer select-none"
@@ -98,6 +98,8 @@ export function LessonCircle({ unit, onClick, style, isCompleted, isUnlocked, is
         <span className={typeof icon === 'string' && icon.length <= 2 ? 'text-2xl' : 'text-lg font-extrabold'}>
           {icon}
         </span>
+
+        {math && isCompleted && <span className="osn-node-score">{score}</span>}
 
         {/* Stars overlay for completed */}
         {isCompleted && !math && (

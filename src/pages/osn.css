@@ -537,3 +537,17 @@
   padding-top: .75rem;
   border-top: 1px solid var(--g-line);
 }
+
+.osn-node-score {
+  position: absolute;
+  bottom: -9px;
+  white-space: nowrap;
+  background: #fffaee;
+  color: #722238;
+  border: 1px solid currentColor;
+  padding: 2px 7px;
+  border-radius: 20px;
+  font: 700 11px/1.3 'IBM Plex Sans', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.osn-level-question .osn-answer-form > div { align-items: center; gap: 1rem; }
