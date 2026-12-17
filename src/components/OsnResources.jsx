@@ -1,21 +1,15 @@
 import { useState } from 'react';
 import library from '../data/osnResources.json';
-import reviews from '../data/osnVideoReview.json';
+import { evaluated, recommendation } from '../data/osnVideoSelection';
 import lessons from '../data/osnLessons';
 import { reading } from '../data/osnReading';
 
-const evaluated = new Map(reviews.map((item) => [item.id, item]));
 const formatter = new Intl.NumberFormat('id-ID');
 const dateFormatter = new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeZone: 'Asia/Jakarta' });
 
 function includesModule(item, module) {
   if (!module) return true;
   return item.modules.includes(module) || Boolean(evaluated.get(item.id)?.modules.includes(module));
-}
-
-function recommendation(item, module) {
-  const review = evaluated.get(item.id);
-  return review?.recommended && (!module || review.modules.includes(module)) ? review : null;
 }
 
 function EvidenceLink({ review }) {
@@ -37,6 +31,11 @@ function ReadingLink({ source }) {
       <p>{source.focus}</p>
     </div>
   );
+}
+
+export function ModuleReading({ module }) {
+  const source = reading[module];
+  return source ? <ReadingLink source={source} /> : null;
 }
 
 export function UnitResources({ module }) {

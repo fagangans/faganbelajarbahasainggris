@@ -4,9 +4,7 @@ import { osnLevels, readLevelProgress, writeLevelProgress, getLevelStatus,
   startLevel, submitLevelAnswer, recordQuestionResult } from '../utils/osnLevels';
 import { checkMathAnswer } from '../utils/mathAnswer';
 import lessons from '../data/osnLessons';
-import { proofs } from '../data/osnProofs';
-import OsnProofOrder from '../components/OsnProofOrder';
-import { UnitResources } from '../components/OsnResources';
+import OsnStudy from '../components/OsnStudy';
 import './osn.css';
 
 function Preparation({ level, progress }) {
@@ -16,7 +14,6 @@ function Preparation({ level, progress }) {
   const [minutes, setMinutes] = useState('15');
   const [seconds, setSeconds] = useState('0');
   const [module, setModule] = useState(level.units[0]);
-  const [title, concept, example] = lessons[module - 1];
   const result = progress.results[level.id];
   const session = progress.sessions[level.id];
   const hasResume = session && session.completedAt === null && Object.keys(session.answers).length < level.questions.length;
@@ -42,30 +39,22 @@ function Preparation({ level, progress }) {
           {level.units.map((id) => <option key={id} value={id}>MAT {id} · {lessons[id - 1][0]}</option>)}
         </select>
       </label>}
-      <section className="osn-question" aria-labelledby="osn-prep-title">
-        <p className="osn-eyebrow">MAT {String(module).padStart(2, '0')}</p>
-        <h2 id="osn-prep-title">{title}</h2>
-        <p>{concept}</p>
-        <details className="osn-solution"><summary>Contoh dan sumber belajar</summary>
-          <p>{example}</p>
-          {proofs[module] && <OsnProofOrder key={module} proof={proofs[module]} />}
-          <UnitResources module={module} />
-        </details>
-      </section>
-      {level.references.length > 0 && <section className="osn-question" aria-labelledby="osn-prep-archives">
-        <h2 id="osn-prep-archives">Soal arsip berpandu</h2>
-        <ul className="osn-level-archives">
-          {level.references.map((reference) => (
-            <li key={reference.id}>
-              <a className="osn-inline-link" href={reference.sourceUrl} target="_blank" rel="noreferrer">
-                {reference.competition} · {reference.paper}{reference.edition ? ` ${reference.edition}` : ''} · No. {reference.item} ↗
-              </a>
-              <p>{reference.title} · {reference.publisher}</p>
-              <details className="osn-solution"><summary>Petunjuk arsip</summary><p>{reference.guidance}</p><p>Latihan terkait: {reference.subtopic}.</p></details>
-            </li>
-          ))}
-        </ul>
-      </section>}
+      <OsnStudy key={module} module={module}>
+        {level.references.length > 0 && <section className="osn-study-archives" aria-labelledby="osn-prep-archives">
+          <h2 id="osn-prep-archives">Soal arsip berpandu</h2>
+          <ul className="osn-level-archives">
+            {level.references.map((reference) => (
+              <li key={reference.id}>
+                <a className="osn-inline-link" href={reference.sourceUrl} target="_blank" rel="noreferrer">
+                  {reference.competition} · {reference.paper}{reference.edition ? ` ${reference.edition}` : ''} · No. {reference.item} ↗
+                </a>
+                <p>{reference.title} · {reference.publisher}</p>
+                <details className="osn-solution"><summary>Petunjuk arsip</summary><p>{reference.guidance}</p><p>Latihan terkait: {reference.subtopic}.</p></details>
+              </li>
+            ))}
+          </ul>
+        </section>}
+      </OsnStudy>
       {hasResume ? <Link className="garuda-primary" to={`/osn/level/${level.id}/exercise`}>Lanjutkan latihan →</Link> :
         <form className="osn-question osn-timer-form" onSubmit={enter}>
           <h2>Persiapan latihan</h2>

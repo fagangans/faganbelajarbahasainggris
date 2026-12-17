@@ -501,3 +501,39 @@
   transform: translateX(-50%);
   width: min(420px, calc(100% + 2 * var(--osn-map-inset) + 2px));
 }
+
+.osn-study-tabs {
+  border-bottom: 1px solid var(--g-line);
+  margin-bottom: 1rem;
+}
+
+.osn-study-content h3 {
+  font: 600 1.2rem/1.25 'IBM Plex Sans', system-ui, sans-serif;
+  margin: .75rem 0 .5rem;
+}
+
+.osn-study-player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: #25191a;
+  border-radius: .5rem;
+  margin-block: .8rem;
+}
+
+.osn-study-steps {
+  list-style: decimal;
+  padding-inline-start: 1.5rem;
+}
+
+.osn-study-steps li {
+  padding-inline-start: .25rem;
+  margin-block: .55rem;
+}
+
+.osn-study-archives {
+  margin-top: 1rem;
+  padding-top: .75rem;
+  border-top: 1px solid var(--g-line);
+}
