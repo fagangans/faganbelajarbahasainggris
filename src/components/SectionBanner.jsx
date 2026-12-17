@@ -21,7 +21,12 @@ export default function SectionBanner({ section, isLocked }) {
       )}
 
       <div className="relative flex items-center gap-3">
-        <div className="text-4xl">{section.icon}</div>
+        {/* Notebook photograph: https://www.pexels.com/photo/733852/ */}
+        <span className="garuda-section-photo" aria-hidden="true">
+          <img src={`${import.meta.env.BASE_URL}garuda/notebook-photo.webp`} alt=""
+            width="420" height="280" loading="lazy" decoding="async"
+            style={{ left: `-${[34, 48, 60, 42][(section.id - 1) % 4]}%` }} />
+        </span>
         <div className="flex-1">
           <div className="text-xs font-bold text-white/70 uppercase tracking-widest">
             Section {section.id}

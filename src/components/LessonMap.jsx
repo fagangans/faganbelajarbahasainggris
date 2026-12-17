@@ -16,6 +16,9 @@ function getZigzagX(index, containerWidth = 340) {
 }
 
 const VERTICAL_SPACING = 140;
+const MAP_PHOTOS = ['notebook-photo.webp', 'handwriting-photo.webp'].map(
+  (photo) => `${import.meta.env.BASE_URL}garuda/${photo}`,
+);
 
 const ConnectorLine = memo(({ from, to, color = '#e5e7eb', animated }) => {
   const dx = to.x - from.x;
@@ -91,8 +94,10 @@ export default function LessonMap() {
         })}
 
         {/* Section banners and nodes */}
-        {nodePositions.map((pos) => {
+        {nodePositions.map((pos, index) => {
           const { section, startsSection } = pos;
+          const midway = section?.units.length >= 5 && section.units.at(Math.floor(section.units.length / 2)) === pos.unit.id;
+          const collagePosition = startsSection ? nodePositions[index + 1] ?? pos : pos;
 
           return (
             <div key={pos.unit.id}>
@@ -100,6 +105,18 @@ export default function LessonMap() {
                 <div className="garuda-map-margins" style={{ top: pos.y - 60 }} aria-hidden="true">
                   <span>{section.id % 2 === 0 ? 'Aa' : '“'}</span>
                   <span>{section.id % 2 === 0 ? '”' : 'Aa'}</span>
+                </div>
+              )}
+              {(startsSection || midway) && (
+                <div className={`garuda-map-collage ${collagePosition.x > 160 ? 'is-left' : 'is-right'}`}
+                  style={{ top: collagePosition.y + 14 }} aria-hidden="true">
+                  <div className="garuda-map-collage-photos">
+                    {/* Handwriting photograph: https://www.pexels.com/photo/261763/ */}
+                    <img src={MAP_PHOTOS[(section.id + Number(midway) - 1) % 2]}
+                      alt="" width="136" height="96" loading="lazy" decoding="async" />
+                    <img src={MAP_PHOTOS[(section.id + Number(midway)) % 2]}
+                      alt="" width="85" height="64" loading="lazy" decoding="async" />
+                  </div>
                 </div>
               )}
               {startsSection && (
