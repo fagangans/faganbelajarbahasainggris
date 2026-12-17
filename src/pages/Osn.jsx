@@ -160,7 +160,7 @@ export default function Osn() {
   return (
     <main className="garuda-home osn-studio">
       <section className="osn-hero">
-        <div className="garuda-shell osn-hero-layout">
+        <div className="garuda-shell osn-hero-layout osn-page-enter">
           <div className="osn-hero-copy">
             <p className="osn-eyebrow">Olimpiade Sains Nasional · SMA</p>
             <h1>Matematika<br />OSN<span>.</span></h1>
@@ -176,7 +176,7 @@ export default function Osn() {
       </section>
 
       <div className="garuda-shell">
-        <dl className="osn-overview">
+        <dl className="osn-overview garuda-reveal">
           <div><dt>Level selesai</dt><dd>{levelsDone}<small> / {osnLevels.length}</small></dd></div>
           <div><dt>Soal diselesaikan</dt><dd>{completed}<small> / {exercises.length}</small></dd></div>
           <div><dt>Perlu diulang</dt><dd>{review.length}</dd></div>

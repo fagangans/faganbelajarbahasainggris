@@ -454,3 +454,37 @@
 .dark .osn-level-prep .osn-question, .dark .osn-level-exercise .osn-question {
   background: var(--g-surface);
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .osn-page-enter {
+    animation: garuda-enter 440ms ease-out both;
+  }
+}
+
+.osn-level-button {
+  display: grid;
+  justify-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.osn-level-collage.garuda-map-collage {
+  top: 16px;
+  width: clamp(42px, 9vw, 112px);
+}
+
+.osn-level-collage.is-left {
+  left: auto;
+  right: calc(100% + 12px);
+}
+
+.osn-level-collage.is-right {
+  right: auto;
+  left: calc(100% + 12px);
+}
+
+@media (max-width: 430px) {
+  .osn-level-collage.is-left { right: calc(100% + 5px); }
+  .osn-level-collage.is-right { left: calc(100% + 5px); }
+  .osn-level-collage.garuda-map-collage { width: 42px; }
+}
