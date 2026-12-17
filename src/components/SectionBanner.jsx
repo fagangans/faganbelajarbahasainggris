@@ -17,13 +17,13 @@ export default function SectionBanner({ section, isLocked }) {
 }
 
 export function SectionBannerCard({ title, titleId, label, count, background, progress,
-  isLocked = false, progressLabel, photo, position, className = '' }) {
+  isLocked = false, progressLabel, photo, position }) {
   const reducedMotion = useReducedMotion();
   const Title = titleId ? 'h3' : 'div';
 
   return (
-    <div className={`garuda-reveal relative overflow-hidden rounded-3xl p-5 shadow-lg select-none
-      ${isLocked ? 'opacity-50 grayscale' : ''} ${className || 'mx-4 my-6'}`}>
+    <div className={`garuda-reveal relative overflow-hidden rounded-3xl p-5 mx-4 my-6 shadow-lg select-none
+      ${isLocked ? 'opacity-50 grayscale' : ''}`}>
       <div className={`absolute inset-0 rounded-3xl ${background ? `bg-gradient-to-r ${background}` : 'garuda-section-maroon'}
         ${isLocked ? 'opacity-30' : ''}`} aria-hidden="true" />
       {!isLocked && (

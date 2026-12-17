@@ -29,10 +29,11 @@ export default function OsnLevelMap({ progress, current }) {
         const complete = levels.filter((level) => getLevelStatus(level, progress) === 'completed').length;
         return (
           <section key={section.id} className="osn-path-section" aria-labelledby={`osn-level-${section.id}`}>
-            <SectionBannerCard title={section.title} titleId={`osn-level-${section.id}`}
-              label={`Bidang ${index + 1}`} count={`${levels.length} level`}
-              progress={Math.round(100 * complete / levels.length)} progressLabel="selesai"
-              photo={photo} className="osn-progress-banner" />
+            <div className="osn-progress-banner">
+              <SectionBannerCard title={section.title} titleId={`osn-level-${section.id}`}
+                label={`Bidang ${index + 1}`} count={`${levels.length} level`}
+                progress={Math.round(100 * complete / levels.length)} progressLabel="selesai" photo={photo} />
+            </div>
             <ol className="osn-level-nodes">
               {levels.map((level, index) => {
                 const status = getLevelStatus(level, progress);

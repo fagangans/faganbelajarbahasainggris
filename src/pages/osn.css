@@ -262,6 +262,8 @@
 .osn-video-count { margin-bottom: 10px; font-size: 13px; color: var(--g-muted); }
 
 .osn-level-map {
+  --osn-map-inset: clamp(15px, 4vw, 38px);
+  padding: var(--osn-map-inset);
   max-width: 42rem;
   margin-inline: auto;
 }
@@ -493,6 +495,9 @@
   background: var(--course-button);
 }
 
-@media (max-width: 400px) {
-  .osn-progress-banner { padding-inline: 13px; }
+.osn-progress-banner {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(420px, calc(100% + 2 * var(--osn-map-inset) + 2px));
 }
