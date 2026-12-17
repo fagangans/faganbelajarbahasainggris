@@ -4,7 +4,7 @@ import { osnLevels, getLevelStatus } from '../utils/osnLevels';
 import { fields } from '../data/osnCurriculum';
 import { Link, useNavigate } from 'react-router-dom';
 
-// Pexels photographs: numbers 1329295, chalkboard 6238297, building 323780,
+// Pexels photographs: calculator 4386373, chalkboard 6238297, building 323780,
 // chess 277124, and study notes 3729557.
 const photoDirectory = `${import.meta.env.BASE_URL}garuda/osn-sections`;
 const offsets = [-60, 0, 60, 0];
@@ -25,7 +25,8 @@ export default function OsnLevelMap({ progress, current }) {
       {sections.map((section, index) => {
         const levels = osnLevels.filter((level) => level.questions[0].field === section.id);
         if (!levels.length) return null;
-        const photo = `${photoDirectory}/${section.id === 'campuran' ? 'catatan' : section.id}.webp`;
+        const photoName = { bilangan: 'bilangan-kalkulator', campuran: 'catatan' }[section.id] ?? section.id;
+        const photo = `${photoDirectory}/${photoName}.webp`;
         const complete = levels.filter((level) => getLevelStatus(level, progress) === 'completed').length;
         return (
           <section key={section.id} className="osn-path-section" aria-labelledby={`osn-level-${section.id}`}>
