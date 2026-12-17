@@ -1,5 +1,11 @@
 import warmups from './osnTopics';
 
+import ranksA from './osnRanksA.json';
+import ranksB from './osnRanksB.json';
+
+const ranks = { ...ranksA, ...ranksB };
+export const difficultyLabels = ['Fondasi', 'Aplikasi', 'Penalaran', 'Strategi olimpiade', 'Tantangan'];
+
 export const fields = [
   { id: 'bilangan', title: 'Teori bilangan', symbol: '≡', modules: 'MAT 01–04' },
   { id: 'aljabar', title: 'Aljabar', symbol: 'x²', modules: 'MAT 05–09' },
@@ -16,14 +22,14 @@ const expandedBank = Object.entries(bankFiles).flatMap(([file, rows]) => {
   return rows.map(([module, title, prompt, hint1, hint2, answer, solution], index) => ({
     id: `bank-${field}-${index + 1}`, field, unit: module,
     title, prompt, hints: [hint1, hint2], answer, solution,
-    level: 'lanjutan', origin: 'Soal orisinal untuk GrammarQuest',
+    origin: 'Soal orisinal untuk GrammarQuest',
   }));
 });
 
 export const exercises = [
   ...warmups.map(([title, prompt, hint1, hint2, answer, solution], index) => ({
     id: String(index), title, prompt, hints: [hint1, hint2], answer, solution,
-    field: warmupFields[index], level: 'dasar', module: index + 1, unit: index + 1,
+    field: warmupFields[index], module: index + 1, unit: index + 1,
   })),
   ...[
     ['bilangan', 'Kelipatan dan kuadrat', 'Berapa banyak bilangan positif n ≤ 500 yang merupakan kelipatan 18 sekaligus kuadrat sempurna?', 'Jika n = k², periksa pangkat faktor prima 18.', 'k harus kelipatan 6. Batasnya k² ≤ 500.', 3, 'k ≤ 22 dan k kelipatan 6, yaitu 6, 12, dan 18.'],
@@ -35,10 +41,13 @@ export const exercises = [
     ['kombinatorika', 'Tim dengan syarat', 'Dari 5 putri dan 4 putra dipilih 4 siswa. Berapa tim yang memuat minimal 2 putri?', 'Pisahkan kasus 2, 3, dan 4 putri.', 'Hitung C(5,k) × C(4,4 − k) untuk setiap kasus.', 105, 'Jumlahnya 10 × 6 + 10 × 4 + 5 × 1 = 105.'],
     ['kombinatorika', 'Digit tanpa pengulangan', 'Berapa bilangan positif tiga digit genap yang dapat dibentuk dari 0, 1, 2, 3, 4 tanpa digit berulang?', 'Pisahkan satuan 0 dan satuan 2 atau 4.', 'Jika satuan 0, ratusan punya 4 pilihan. Jika satuan 2 atau 4, ratusan punya 3 pilihan.', 30, 'Kasus satuan 0 memberi 4 × 3 = 12. Dua satuan lain memberi 2 × 3 × 3 = 18.'],
   ].map(([field, title, prompt, hint1, hint2, answer, solution], index) => ({
-    id: `b${index + 1}`, field, title, prompt, hints: [hint1, hint2], answer, solution, level: 'lanjutan',
+    id: `b${index + 1}`, field, title, prompt, hints: [hint1, hint2], answer, solution,
   })),
   ...expandedBank,
-];
+].map(question => {
+  const difficulty = ranks[question.id];
+  return { ...question, difficulty, level: difficultyLabels[difficulty - 1] };
+});
 
 export const simulation = [
   { prompt: 'Berapa sisa pembagian 5¹⁰³ oleh 13?', answer: 8, solution: '5² ≡ −1 (mod 13), maka 5⁴ ≡ 1. Eksponen 103 ≡ 3 (mod 4), dan 5³ ≡ −5 ≡ 8.' },

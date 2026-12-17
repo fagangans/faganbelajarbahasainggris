@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { exercises, fields } from '../data/osnCurriculum';
+import { exercises, fields, difficultyLabels } from '../data/osnCurriculum';
 import OsnLevelMap from '../components/OsnLevelMap';
 import { Link, useSearchParams } from 'react-router-dom';
 import { osnLevels, readLevelProgress, getLevelStatus, readQuestionLog, recordQuestionResult } from '../utils/osnLevels';
@@ -69,7 +69,7 @@ function PracticeQuestion({ item, onResult, onNext }) {
 
   return (
     <article className="osn-question">
-      <p className="osn-eyebrow">{item.unit ? `MAT ${String(item.unit).padStart(2, '0')} · ${item.level === 'dasar' ? 'Pemanasan' : 'Lanjutan'}` : 'Latihan lanjutan'}</p>
+      <p className="osn-eyebrow">{item.unit ? `MAT ${String(item.unit).padStart(2, '0')} · ${item.level}` : item.level}</p>
       <h3>{item.title}</h3>
       <p className="osn-prompt">{item.prompt}</p>
       <p className="osn-credit">{item.origin ?? 'Soal latihan GrammarQuest'}</p>
@@ -200,7 +200,7 @@ export default function Osn() {
               </select></label>
               <label>Tingkat <select value={level} onChange={(event) => { setLevel(event.target.value); setSelected(null); }}>
                 <option value="semua">Semua tingkat</option>
-                <option value="dasar">Pemanasan</option><option value="lanjutan">Lanjutan</option>
+                {difficultyLabels.map(label => <option key={label} value={label}>{label}</option>)}
               </select></label>
               <label>Unit <select value={moduleFilter} onChange={(event) => { setModuleFilter(event.target.value); setSelected(null); }}>
                 <option value="semua">Semua unit</option>

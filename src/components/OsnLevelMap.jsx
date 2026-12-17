@@ -23,7 +23,7 @@ export default function OsnLevelMap({ progress, current }) {
         </div>
       </header>
       {sections.map((section, index) => {
-        const levels = osnLevels.filter((level) => level.questions[0].field === section.id);
+        const levels = osnLevels.filter((level) => level.field === section.id);
         if (!levels.length) return null;
         const photoName = { bilangan: 'bilangan-kalkulator', campuran: 'catatan' }[section.id] ?? section.id;
         const photo = `${photoDirectory}/${photoName}.webp`;

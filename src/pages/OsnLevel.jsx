@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { osnLevels, readLevelProgress, writeLevelProgress, getLevelStatus,
-  startLevel, nextTurn, scoreLabel, submitLevelAnswer, recordQuestionResult } from '../utils/osnLevels';
+  levelForSession, startLevel, nextTurn, scoreLabel, submitLevelAnswer, recordQuestionResult } from '../utils/osnLevels';
 import { checkMathAnswer } from '../utils/mathAnswer';
 import lessons from '../data/osnLessons';
 import OsnStudy from '../components/OsnStudy';
@@ -112,7 +112,7 @@ function Question({ item, saved, onCheck, onNext, nextLabel, first }) {
 
   return (
     <article className="osn-question osn-level-question">
-      <p className="osn-eyebrow">MAT {String(item.unit).padStart(2, '0')} · {item.level === 'dasar' ? 'Pemanasan' : 'Lanjutan'}</p>
+      <p className="osn-eyebrow">MAT {String(item.unit).padStart(2, '0')} · {item.level}</p>
       <h2>{item.title}</h2>
       {first && <p>Kesempatan terakhir · {first.skipped ? 'Tadi kamu memilih “Belum tahu”.' : `Jawaban sebelumnya ${first.answer} belum tepat.`}</p>}
       <p className="osn-prompt">{item.prompt}</p>
@@ -227,7 +227,7 @@ export default function OsnLevel({ screen = 'preparation' }) {
   const { levelId } = useParams();
   const [progress] = useState(readLevelProgress);
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [levelId, screen]);
-  const level = osnLevels.find((entry) => String(entry.id) === levelId);
+  const level = levelForSession(levelId, progress.sessions[levelId]);
 
   if (!level || getLevelStatus(level, progress) === 'locked') return <Navigate to="/osn" replace />;
   return screen === 'preparation' ? <Preparation level={level} progress={progress} /> :

@@ -11,16 +11,19 @@ function unitFor(question) {
   return question.unit ?? standaloneUnits[Number(question.id.slice(1)) - 1];
 }
 
-const orderedQuestions = exercises
+const legacyOrder = exercises
   .map((question) => question.unit ? question : { ...question, unit: unitFor(question) })
   .sort((left, right) => left.unit - right.unit);
+const orderedQuestions = [...legacyOrder].sort((a, b) => a.unit - b.unit || a.difficulty - b.difficulty);
 const levelGroups = Array.from({ length: orderedQuestions.length / LEVEL_SIZE }, (_, index) => {
   const number = index + 1;
   const questions = orderedQuestions.slice(index * LEVEL_SIZE, number * LEVEL_SIZE);
   const units = [...new Set(questions.map(({ unit }) => unit))];
+  const field = questions[0].field;
+  questions.sort((a, b) => a.difficulty - b.difficulty);
   const title = units.map((unit) => lessons[unit - 1][0]).join(' · ');
 
-  return { id: `osn-level-${String(number).padStart(2, '0')}`, number, title, questions, units };
+  return { id: `osn-level-${String(number).padStart(2, '0')}`, number, title, questions, units, field };
 });
 
 // Each external problem points to a particular original exercise with a related technique.
@@ -53,6 +56,19 @@ export const osnLevels = levelGroups.map((level) => ({
 }));
 
 const levelsById = new Map(osnLevels.map((level) => [level.id, level]));
+
+// A session in progress keeps the set that the student originally started.
+export function levelForSession(levelId, session) {
+  const level = levelsById.get(levelId);
+  if (!level || !session || session.completedAt !== null) return level;
+  const offset = (level.number - 1) * LEVEL_SIZE;
+  const questions = session.questionIds
+    ? session.questionIds.map(id => questionsById.get(id))
+    : legacyOrder.slice(offset, offset + LEVEL_SIZE);
+  return { ...level, questions };
+}
+
+const questionsById = new Map(orderedQuestions.map(question => [question.id, question]));
 
 function readObject(key) {
   try {
@@ -112,7 +128,7 @@ export function startLevel(progress, levelId, { restart = false, durationSeconds
   if (progress.sessions[levelId] && !restart) return progress;
 
   const expiresAt = Number.isFinite(durationSeconds) && durationSeconds > 0 ? now + durationSeconds * 1000 : null;
-  const session = { answers: {}, startedAt: now, expiresAt, completedAt: null };
+  const session = { questionIds: level.questions.map(question => question.id), answers: {}, startedAt: now, expiresAt, completedAt: null };
   return { ...progress, sessions: { ...progress.sessions, [levelId]: session } };
 }
 
@@ -133,8 +149,8 @@ export function scoreLabel({ score, total }) {
 }
 
 export function finishLevel(progress, levelId, { now = Date.now() } = {}) {
-  const level = levelsById.get(levelId);
   const session = progress.sessions[levelId];
+  const level = levelForSession(levelId, session);
   if (!level || !session || session.completedAt !== null) return progress;
 
   const total = level.questions.length;
@@ -151,8 +167,8 @@ export function finishLevel(progress, levelId, { now = Date.now() } = {}) {
 }
 
 export function submitLevelAnswer(progress, levelId, questionId, { correct, answer, hintsUsed = 0, skipped = false, retry = false, now = Date.now() }) {
-  const level = levelsById.get(levelId);
   const session = progress.sessions[levelId];
+  const level = levelForSession(levelId, session);
   if (!level || !session || session.completedAt !== null) return progress;
   const turn = nextTurn(level, session);
   if (!turn || turn.retry !== retry || level.questions[turn.index].id !== questionId ||
