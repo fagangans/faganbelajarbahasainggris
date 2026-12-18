@@ -39,7 +39,7 @@ const source = {
 
 const open = {
   WX5: ['IW1', 'The two charts show average weekday use of a school library and a study room before and after new opening hours. Summarise the main features and make relevant comparisons. Write at least 150 words.',
-    'Overall, afternoon use rose in both rooms after the opening hours changed, whereas morning use was largely stable. The largest gain was in the library, which recorded 20 more afternoon visitors.', 
+    'Overall, afternoon use rose in both rooms after the opening hours changed, whereas morning use was largely stable. The largest gain was in the library, which recorded 20 more afternoon visitors.',
     [['Location','Morning before → after','Afternoon before → after'],['Library','35 → 36','50 → 70'],['Study room','20 → 22','30 → 45']]],
   WX6: ['IW2', 'Many students find it difficult to concentrate in shared study spaces. What causes this problem, and what can schools do to solve it? Write at least 250 words.',
     'Shared rooms often serve conflicting purposes. Reserving a quiet zone gives students a practical alternative, while a separate group area allows discussion to continue. Rules should be displayed at each entrance.'],
