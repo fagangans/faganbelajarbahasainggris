@@ -1,5 +1,5 @@
-export function scratchpadKey(account, level, session, item) {
-  return JSON.stringify([account, level.id, session.startedAt, item.id]);
+export function scratchpadKey(account, level, session, item, retry = false) {
+  return JSON.stringify([account, level.id, session.startedAt, item.id, ...(retry ? [2] : [])]);
 }
 
 export function bookmarkKey(account) {

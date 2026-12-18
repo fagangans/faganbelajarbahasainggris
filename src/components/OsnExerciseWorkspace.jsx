@@ -31,7 +31,7 @@ export function ExerciseWorkspace({ level, session, turn, item, account, timer, 
   const workspace = useRef(null);
   const grid = useRef(null);
   const menu = useRef(null);
-  const key = scratchpadKey(account, level, session, item);
+  const key = scratchpadKey(account, level, session, item, turn.retry);
   const { mode, split } = layout;
 
   function updateLayout(value) {

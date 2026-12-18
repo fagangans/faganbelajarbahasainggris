@@ -207,6 +207,7 @@ function Exercise({ level, initialProgress, showResult }) {
               <summary>Soal {index + 1} · {question.title} · {answer.correct ? (answer.first ? 'Benar saat mengulang' : 'Benar langsung') : 'Belum benar'}</summary>
               <p>{question.solution}</p>
               <details><summary>Lihat coretan</summary><OsnScratchpad readOnly storageKey={scratchpadKey(account, level, session, question)} /></details>
+              {answer.first && <details><summary>Coretan putaran kedua</summary><OsnScratchpad readOnly storageKey={scratchpadKey(account, level, session, question, true)} /></details>}
             </details></li>;
           })}
         </ol>}

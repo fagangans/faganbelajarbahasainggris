@@ -54,3 +54,22 @@
 .osn-scratch-actions button { font-size: 0.8125rem; }
 .osn-scratch-confirm { padding: 0.75rem; border: 1px solid #b5c9d7; border-radius: 0.5rem; }
 .osn-scratch-confirm p { margin: 0 0 0.5rem; }
+.ink-heading,.ink-style,.ink-choice{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ink-heading h2{margin-right:auto;font-family:Newsreader,Georgia,serif;font-size:1.45rem}
+.ink-heading label{font-size:.86rem;accent-color:#822d38}
+.ink-paper{position:relative;min-width:0}
+.ink-expression{pointer-events:none;line-height:1.1;white-space:nowrap}
+.ink-expression .katex{font-size:1em}
+.ink-choice{position:absolute;max-width:45%;background:#fffaf1;box-shadow:0 3px 14px #47202024;padding:4px;border-radius:10px;z-index:2}
+.ink-choice button{max-width:100%;overflow:auto}
+.ink-style{padding:8px;background:#f5ebde;border-radius:8px}
+.osn-scratchpad{grid-template-columns:minmax(0,1fr);gap:6px}
+.osn-scratchpad[data-wide=true]{position:fixed;inset:0;z-index:99;overflow:auto;padding:16px;background:#fbf5eb}
+.osn-scratchpad[data-wide=true] .ink-paper{width:min(100%,calc((100dvh - 165px)*1.6));margin:auto}
+.osn-scratchpad .osn-scratch-color{display:inline-block;vertical-align:middle}
+.osn-scratchpad button{min-width:36px;min-height:36px;padding:4px 8px;font-size:.85rem}
+.osn-scratch-buttons{gap:3px}
+.osn-scratchpad .osn-scratch-controls{gap:4px}
+.osn-scratch-surface[data-tool=select]{cursor:move}
+.osn-scratchpad :focus-visible{outline:2px solid #842938;outline-offset:1px}
+@media(pointer:coarse){.osn-scratchpad button{min-height:44px;min-width:40px}}

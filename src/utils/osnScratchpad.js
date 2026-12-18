@@ -24,11 +24,49 @@ async function storageRequest(mode, operation) {
 }
 
 export async function loadDrawing(key) {
-  return (await storageRequest('readonly', (store) => store.get(key))) ?? [];
+  const saved = (await storageRequest('readonly', (store) => store.get(key))) ?? [];
+  // Recover only a pending transaction from this tab, never replace an unrelated revision.
+  const journalKey = 'ink-pending:' + key;
+  let journal;
+  try { journal = JSON.parse(sessionStorage.getItem(journalKey)); } catch { return saved; }
+  if (!journal || !Array.isArray(journal.next)) return saved;
+  if (JSON.stringify(saved) === JSON.stringify(journal.next)) {
+    sessionStorage.removeItem(journalKey);
+    return saved;
+  }
+  if (journal.prior.some(previous => JSON.stringify(saved) === JSON.stringify(previous))) {
+    await saveDrawing(key, journal.next, saved);
+    return journal.next;
+  }
+  sessionStorage.removeItem(journalKey);
+  return saved;
 }
 
-export function saveDrawing(key, strokes) {
-  return storageRequest('readwrite', (store) => strokes.length ? store.put(strokes, key) : store.delete(key));
+export function saveDrawing(key, strokes, expected) {
+  const journalKey = 'ink-pending:' + key;
+  let token;
+  try {
+    const last = JSON.parse(sessionStorage.getItem(journalKey));
+    const prior = [...(last?.prior ?? []), expected].slice(-4);
+    token = JSON.stringify({ prior, next: strokes });
+    sessionStorage.setItem(journalKey, token);
+  } catch { /* IndexedDB still works if session storage is full or unavailable. */ }
+  return storageRequest('readwrite', (store) => {
+    const current = store.get(key);
+    current.onsuccess = () => {
+      if (expected && JSON.stringify(current.result ?? []) !== JSON.stringify(expected)) {
+        store.transaction.abort();
+        return;
+      }
+      if (strokes.length) store.put(strokes, key);
+      else store.delete(key);
+    };
+    return current;
+  }).then(() => {
+    try {
+      if (token && sessionStorage.getItem(journalKey) === token) sessionStorage.removeItem(journalKey);
+    } catch { /* Already committed. */ }
+  });
 }
 
 export function curvePath(points) {
