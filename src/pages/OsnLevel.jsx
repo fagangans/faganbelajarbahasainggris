@@ -4,6 +4,13 @@ import { osnLevels, readLevelProgress, writeLevelProgress, getLevelStatus,
   levelForSession, startLevel, nextTurn, scoreLabel, submitLevelAnswer, recordQuestionResult } from '../utils/osnLevels';
 import { checkMathAnswer } from '../utils/mathAnswer';
 import lessons from '../data/osnLessons';
+import useGameStore from '../store/useGameStore';
+import { exercises, fields } from '../data/osnCurriculum';
+import { scratchpadKey } from '../utils/osnWorkspaceKeys';
+import { ExerciseWorkspace } from '../components/OsnExerciseWorkspace';
+import OsnScratchpad from '../components/OsnScratchpad';
+import OsnMathFormula from '../components/OsnMathFormula';
+import OsnLearningTools from '../components/OsnLearningTools';
 import OsnStudy from '../components/OsnStudy';
 import './osn.css';
 
@@ -39,7 +46,7 @@ function Preparation({ level, progress }) {
           {level.units.map((id) => <option key={id} value={id}>MAT {id} · {lessons[id - 1][0]}</option>)}
         </select>
       </label>}
-      <OsnStudy key={module} module={module}>
+      <OsnStudy key={module} module={module} showHeading={level.title !== lessons[module - 1][0]}>
         {level.references.length > 0 && <section className="osn-study-archives" aria-labelledby="osn-prep-archives">
           <h2 id="osn-prep-archives">Soal arsip berpandu</h2>
           <ul className="osn-level-archives">
@@ -89,13 +96,14 @@ function Timer({ expiresAt }) {
   </span> : <p className="osn-clock" role="status">Waktu habis. Kamu bisa lanjut mengerjakan.</p>;
 }
 
-function Question({ item, saved, onCheck, onNext, nextLabel, first }) {
+function Question({ item, saved, onCheck, onNext, nextLabel, first, level, account }) {
   const [answer, setAnswer] = useState('');
   const limit = first ? item.hints.length : item.hints.length - 1;
   const [hints, setHints] = useState(first ? Math.min(limit, first.hintsUsed + 1) : 0);
   const deferred = saved && !saved.correct && !first;
   const [invalid, setInvalid] = useState(false);
   const continueButton = useRef(null);
+  const inputRef = useRef(null);
 
   useEffect(() => { if (saved) continueButton.current?.focus(); }, [saved]);
 
@@ -112,11 +120,11 @@ function Question({ item, saved, onCheck, onNext, nextLabel, first }) {
 
   return (
     <article className="osn-question osn-level-question">
-      <p className="osn-eyebrow">MAT {String(item.unit).padStart(2, '0')} · {item.level}</p>
+      <p className="osn-eyebrow">{fields.find(field => field.id === item.field)?.title ?? 'Campuran'} / Level {level.number} / {lessons[item.unit - 1][0]}</p>
       <h2>{item.title}</h2>
       {first && <p>Kesempatan terakhir · {first.skipped ? 'Tadi kamu memilih “Belum tahu”.' : `Jawaban sebelumnya ${first.answer} belum tepat.`}</p>}
-      <p className="osn-prompt">{item.prompt}</p>
-      <p className="osn-credit">{item.origin ?? 'Soal latihan GrammarQuest'}</p>
+      <p className="osn-credit">{item.level} · {item.origin ?? 'Soal latihan GrammarQuest'}</p>
+      <OsnMathFormula prompt={item.prompt} />
       {item.hints.slice(0, saved?.hintsUsed ?? hints).map((hint, index) =>
         <p className="osn-hint" key={index}><strong>Petunjuk {index + 1}</strong> {hint}</p>)}
       {saved ? <>
@@ -134,11 +142,13 @@ function Question({ item, saved, onCheck, onNext, nextLabel, first }) {
         </button>
       </> : <form className="osn-answer-form" onSubmit={check}>
         <label htmlFor="osn-level-answer">Jawaban angka</label>
-        <input id="osn-level-answer" type="text" autoComplete="off" required placeholder="Contoh: 3/4"
+        <input ref={inputRef} id="osn-level-answer" type="text" autoComplete="off" required placeholder="Contoh: 3/4"
           value={answer} aria-invalid={invalid} onChange={(event) => { setAnswer(event.target.value); setInvalid(false); }} />
         {invalid && <p role="alert">Masukkan bilangan bulat, desimal, atau pecahan.</p>}
         <button className="osn-text-button" type="button" disabled={hints >= limit}
           onClick={() => setHints((count) => count + 1)}>Buka petunjuk ({hints}/{limit})</button>
+        <OsnLearningTools account={account} item={item} levelId={level.id} answer={answer}
+          setAnswer={value => { setAnswer(value); setInvalid(false); }} inputRef={inputRef} />
         <div>
           <button type="submit" className="garuda-primary" disabled={!answer.trim()}>Periksa</button>
           <button type="button" className="osn-text-button"
@@ -152,6 +162,7 @@ function Question({ item, saved, onCheck, onNext, nextLabel, first }) {
 
 function Exercise({ level, initialProgress, showResult }) {
   const [progress, setProgress] = useState(initialProgress);
+  const account = useGameStore(state => state._userId) ?? "demo";
   const session = progress.sessions[level.id];
   const result = progress.results[level.id];
   const [turn, setTurn] = useState(() => nextTurn(level, session));
@@ -187,6 +198,18 @@ function Exercise({ level, initialProgress, showResult }) {
         <p className="osn-eyebrow">Level {level.number} selesai</p>
         <h1>{scoreLabel(result)}</h1>
         <p>{Object.values(result.answers).filter(a => a.correct && !a.first).length} benar langsung · {Object.values(result.answers).filter(a => a.correct && a.first).length} benar saat mengulang · {result.total - result.score} belum benar</p>
+        {session && <ol className="osn-result-list">
+          {(session.questionIds ?? Object.keys(result.answers)).filter(id => Object.hasOwn(result.answers, id)).map((id, index) => {
+            const question = exercises.find(question => question.id === id);
+            const answer = result.answers[id];
+            if (!question) return null;
+            return <li key={id}><details>
+              <summary>Soal {index + 1} · {question.title} · {answer.correct ? (answer.first ? 'Benar saat mengulang' : 'Benar langsung') : 'Belum benar'}</summary>
+              <p>{question.solution}</p>
+              <details><summary>Lihat coretan</summary><OsnScratchpad readOnly storageKey={scratchpadKey(account, level, session, question)} /></details>
+            </details></li>;
+          })}
+        </ol>}
         <p>{next ? `Level ${next.number} sudah terbuka.` : 'Semua level sudah kamu lewati.'}</p>
         <div className="osn-unit-actions">
           {next && <Link className="garuda-primary" to={`/osn/level/${next.id}`}>Ke level {next.number} →</Link>}
@@ -208,18 +231,15 @@ function Exercise({ level, initialProgress, showResult }) {
   }
 
   return (
-    <main className="garuda-shell osn-level-exercise">
-      <header ref={questionHeader} tabIndex={-1} className="osn-exercise-header">
-        <Link to="/osn" className="osn-inline-link" aria-label="Keluar ke peta belajar">× <span>Keluar</span></Link>
-        <progress aria-label="Progres latihan" max={turn.size} value={turn.position + Number(Boolean(saved))} />
-        <span>{turn.retry ? 'Ulang' : 'Soal'} {turn.position + 1}/{turn.size}</span>
-      </header>
-      <Timer expiresAt={session.expiresAt} />
-      {turn.retry && <p className="osn-eyebrow">Putaran kedua · Soal nomor {turn.index + 1}</p>}
-      <Question key={item.id + turn.retry} item={item} saved={saved} first={turn.retry ? entry.first ?? entry : null}
-        onCheck={onCheck} onNext={advance}
-        nextLabel={!upcoming ? 'Lihat hasil' : !turn.retry && upcoming.retry ? 'Mulai putaran kedua' : 'Lanjut'} />
-    </main>
+    <ExerciseWorkspace level={level} session={session} turn={turn} item={item}
+      account={account} headingRef={questionHeader} timer={<Timer expiresAt={session.expiresAt} />}>
+      <div>
+        {turn.retry && <p className="osn-eyebrow">Putaran kedua · Soal nomor {turn.index + 1}</p>}
+        <Question key={item.id + turn.retry} item={item} saved={saved} first={turn.retry ? entry.first ?? entry : null}
+          account={account} level={level} onCheck={onCheck} onNext={advance}
+          nextLabel={!upcoming ? 'Lihat hasil' : !turn.retry && upcoming.retry ? 'Mulai putaran kedua' : 'Lanjut'} />
+      </div>
+    </ExerciseWorkspace>
   );
 }
 

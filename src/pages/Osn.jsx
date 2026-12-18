@@ -7,6 +7,8 @@ import { checkMathAnswer } from '../utils/mathAnswer';
 import lessons from '../data/osnLessons';
 import OsnSimulation from '../components/OsnSimulation';
 import OsnResources from '../components/OsnResources';
+import { bookmarkKey } from '../utils/osnWorkspaceKeys';
+import useGameStore from '../store/useGameStore';
 import './osn.css';
 
 const modes = [
@@ -108,6 +110,11 @@ export default function Osn() {
   const [params, setParams] = useSearchParams();
   const requestedMode = params.get('mode');
   const mode = modes.some(([id]) => id === requestedMode) ? requestedMode : 'materi';
+  const account = useGameStore(state => state._userId) ?? 'demo';
+  const [bookmarks] = useState(() => {
+    try { return JSON.parse(localStorage.getItem(bookmarkKey(account))) ?? {}; }
+    catch { return {}; }
+  });
   const [log, setLog] = useState(readQuestionLog);
   const [progress] = useState(readLevelProgress);
   const levelsDone = osnLevels.filter((entry) => getLevelStatus(entry, progress) === 'completed').length;
@@ -123,6 +130,11 @@ export default function Osn() {
   const workspace = useRef(null);
   const completed = exercises.filter((item) => log[item.id]?.done).length;
   const review = exercises.filter((item) => needsReview(log[item.id]));
+  const savedQuestions = exercises.filter(item => bookmarks[item.id]);
+  const [reviewTime] = useState(Date.now);
+  const reviewNow = review.filter(item => !log[item.id].reviewAfter || log[item.id].reviewAfter <= reviewTime);
+  const recommended = [...reviewNow].sort((a, b) =>
+    (log[b.id].errors ?? 0) - (log[a.id].errors ?? 0) || a.difficulty - b.difficulty)[0];
   const term = search.trim().toLocaleLowerCase('id');
   const filtered = exercises.filter((item) =>
     (field === 'semua' || item.field === field) &&
@@ -235,13 +247,32 @@ export default function Osn() {
           {mode === 'jurnal' && <section aria-labelledby="journal-title">
             <div className="osn-panel-heading"><div><h2 id="journal-title">Jurnal latihan</h2>
               <p>Soal yang keliru atau diselesaikan dengan petunjuk muncul di sini.</p></div></div>
+            {recommended && <button type="button" className="garuda-primary"
+              onClick={() => openPractice(recommended.field, recommended.id)}>Ulangi soal prioritas →</button>}
             {review.length ? <ul className="osn-journal">
               {review.map((item) => <li key={item.id}>
-                <div><strong>{item.title}</strong><p>{item.prompt}</p></div>
+                <div><strong>{item.title}</strong><p>{item.prompt}</p>
+                  <small>{log[item.id].errors ?? 0} jawaban keliru · {reviewNow.includes(item) ? 'Siap diulang' : 'Ulang besok'}</small>
+                </div>
                 <button type="button" className="osn-text-button"
                   onClick={() => openPractice(item.field, item.id)}>Ulangi →</button>
               </li>)}
             </ul> : <p className="osn-empty">Belum ada soal yang perlu diulang.</p>}
+            <details>
+              <summary>Soal ditandai ({savedQuestions.length})</summary>
+              {savedQuestions.length ? <ul className="osn-journal">{savedQuestions.map(item =>
+                <li key={item.id}><strong>{item.title}</strong><button type="button" className="osn-text-button"
+                  onClick={() => openPractice(item.field, item.id)}>Buka soal →</button></li>
+              )}</ul> : <p>Gunakan “Tandai” saat mengerjakan soal.</p>}
+            </details>
+            <details>
+              <summary>Progres per submateri</summary>
+              <ul className="osn-journal">{units.map(unit => {
+                const items = exercises.filter(item => item.unit === unit.module);
+                const solved = items.filter(item => log[item.id]?.done).length;
+                return <li key={unit.id}><span>{lessons[unit.module - 1][0]}</span><span>{solved}/{items.length} pernah benar</span></li>;
+              })}</ul>
+            </details>
           </section>}
           {mode === 'sumber' && <OsnResources />}
           <div hidden={mode !== 'simulasi'}><OsnSimulation /></div>

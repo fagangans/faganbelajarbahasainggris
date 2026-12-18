@@ -1,10 +1,12 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import lessons from '../data/osnLessons';
 import examples from '../data/osnWorkedExamples';
 import { proofs } from '../data/osnProofs';
 import OsnProofOrder from './OsnProofOrder';
 import { ModuleReading } from './OsnResources';
 import { getModuleVideos } from '../data/osnVideoSelection';
+
+const ConceptLab = lazy(() => import('./OsnConceptLab'));
 
 const sections = [
   { id: 'video', label: 'Video' },
@@ -77,14 +79,14 @@ function ExampleStudy({ module }) {
   );
 }
 
-export default function OsnStudy({ module, children }) {
+export default function OsnStudy({ module, children, showHeading = true }) {
   const [section, setSection] = useState('video');
   const [title, concept, example] = lessons[module - 1];
 
   return (
-    <section className="osn-question osn-study" aria-labelledby="osn-prep-title">
+    <section className="osn-question osn-study" aria-labelledby={showHeading ? "osn-prep-title" : undefined} aria-label={showHeading ? undefined : "Materi level"}>
       <p className="osn-eyebrow">MAT {String(module).padStart(2, '0')}</p>
-      <h2 id="osn-prep-title">{title}</h2>
+      {showHeading && <h2 id="osn-prep-title">{title}</h2>}
       <nav className="garuda-english-phases osn-study-tabs" aria-label="Bagian materi OSN">
         {sections.map(({ id, label }) => (
           <button type="button" key={id} aria-pressed={section === id} aria-controls="osn-study-content"
@@ -97,6 +99,7 @@ export default function OsnStudy({ module, children }) {
           <h3>Konsep utama</h3>
           <p>{concept}</p>
           <div className="osn-unit-example"><strong>Ilustrasi singkat</strong><p>{example}</p></div>
+          <Suspense fallback={null}><ConceptLab key={module} module={module} /></Suspense>
           <ModuleReading module={module} />
           <button type="button" className="osn-text-button" onClick={() => setSection('contoh')}>Lanjut ke contoh soal →</button>
         </>}

@@ -1,0 +1,88 @@
+.osn-workbench {
+  --workbench-ink: #292522;
+  --workbench-maroon: #822d38;
+  --workbench-rule: #d8c9bd;
+  background: #f8f4ec;
+  color: var(--workbench-ink);
+  min-height: 100dvh;
+  overflow: auto;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+.osn-workbench-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(.75rem, 3vw, 3rem);
+  border-bottom: 1px solid var(--workbench-rule);
+  padding: .65rem clamp(1rem, 3vw, 3rem);
+}
+.osn-workbench-brand, .osn-workbench-actions, .osn-workbench-progress, .osn-workbench-controls {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+.osn-workbench-brand span { font: 500 clamp(1.35rem, 2.5vw, 2rem)/1.1 Newsreader, Georgia, serif; }
+.osn-workbench-brand img { object-fit: contain; }
+.osn-workbench-actions .osn-clock { font-size: .84rem; max-width: 16ch; }
+.osn-workbench-icon { min-width: 44px; min-height: 44px; font-size: 1.2rem; }
+.osn-workbench-progress ol { display: flex; gap: 4px; flex: 1; padding: 0; }
+.osn-workbench-progress li { flex: 1; height: 7px; border-radius: 3px; background: #ddd2c6; list-style: none; }
+.osn-workbench-progress li[aria-current] { outline: 1px solid #822d38; outline-offset: 2px; }
+.osn-workbench-progress li[data-status="Sedang dikerjakan"] { background: #bc7c85; }
+.osn-workbench-progress li[data-status="Benar"] { background: #397154; }
+.osn-workbench-progress li[data-status="Perlu diulang"], .osn-workbench-progress li[data-status="Kesempatan habis"] { background: #a34c36; }
+.osn-workbench-progress li[data-status="Ditunda"] { background: #b28a44; }
+.osn-workbench-progress span { white-space: nowrap; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.osn-workbench-controls { justify-content: end; padding: .8rem clamp(1rem, 3vw, 3rem) 0; font-size: .875rem; }
+.osn-workbench-controls select { background: #fffdf8; border: 1px solid var(--workbench-rule); border-radius: 4px; padding: .4rem; }
+.osn-workbench-grid { display: grid; grid-template-columns: minmax(0, calc((100% - 1.75rem) * var(--question-share))) 1.75rem minmax(0, 1fr); align-items: start; padding: 1rem clamp(1rem, 3vw, 3rem) 3rem; width: min(100%, 95rem); margin: auto; }
+.osn-workbench-grid[data-mode="focus"] { grid-template-columns: minmax(0, 45rem); justify-content: center; }
+.osn-workbench-grid[data-mode="focus"] .osn-workbench-scratch { display: none; }
+.osn-workbench-divider { cursor: col-resize; touch-action: none; align-self: stretch; text-align: center; padding-top: 11rem; font-size: 1.4rem; color: #76665e; }
+.osn-workbench .osn-level-question { border: 0; background: transparent; padding: .2rem clamp(.15rem, 1vw, .8rem) .2rem 0; color: inherit; min-width: 0; overflow-wrap: anywhere; }
+.osn-workbench .osn-level-question h2 { font: 500 clamp(1.75rem, 3.6vw, 2.8rem)/1.05 Newsreader, Georgia, serif; margin: .75rem 0; }
+.osn-workbench .osn-level-question .osn-credit { margin: .4rem 0 1.6rem; color: #62544e; }
+.osn-workbench .osn-level-question .osn-prompt { font-size: clamp(1.08rem, 1.6vw, 1.25rem); }
+.osn-workbench .osn-answer-form { margin-top: 1.6rem; }
+.osn-workbench .osn-answer-form > input { max-width: 100%; min-height: 48px; }
+.osn-workbench .osn-answer-form > div { width: 100%; justify-content: space-between; }
+.osn-workbench .garuda-primary { background: var(--workbench-maroon); color: white; min-width: min(12rem, 100%); text-align: center; border-radius: 6px; }
+.osn-workbench .garuda-primary:disabled { opacity: .65; }
+.osn-workbench .osn-formula { overflow-x: auto; font-size: clamp(1rem, 2vw, 1.34rem); }
+.osn-workbench .osn-formula .katex-display { text-align: left; margin-block: .8em; }
+.osn-workbench .osn-formula .katex-display > .katex { text-align: left; }
+.osn-workbench-notice { margin: .75rem 3%; }
+.osn-mobile-scratch { display: none; }
+.osn-workbench :focus-visible { outline: 2px solid #822d38; outline-offset: 3px; }
+@media (max-width: 850px) {
+  .osn-workbench-grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .osn-workbench-divider, .osn-workbench-controls label { display: none; }
+  .osn-mobile-scratch { display: inline-block; min-height: 44px; text-decoration: underline; }
+  .osn-workbench-grid .osn-workbench-scratch[data-open="true"] { display: block; }
+  .osn-workbench-scratch[data-open="false"] { display: none; }
+}
+@media (max-width: 620px) {
+  .osn-workbench-header { grid-template-columns: minmax(0, 1fr) auto; gap: .35rem; }
+  .osn-workbench-progress { grid-row: 2; grid-column: 1 / -1; padding-block: .35rem; }
+  .osn-workbench-brand, .osn-workbench-actions { gap: .3rem; }
+  .osn-workbench-brand img { width: 28px; }
+  .osn-workbench-actions .osn-clock { font-size: .72rem; max-width: 10ch; }
+}
+@media (max-width: 390px) { .osn-workbench-brand span { font-size: 1.08rem; } }
+.osn-workbench .osn-learning-tools { display: grid; gap: .55rem; }
+.osn-learning-tools-row { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+.osn-learning-tools button { min-height: 44px; }
+.osn-numeric-keypad { display: grid; grid-template-columns: repeat(4, minmax(2.75rem, 1fr)); max-width: 15rem; gap: .3rem; }
+.osn-numeric-keypad button { width: 100%; border: 1px solid var(--workbench-rule); border-radius: 4px; background: #fffdf8; }
+.osn-workbench .osn-answer-form > div.osn-learning-tools { display: grid; }
+.osn-result-list { display: grid; gap: .5rem; padding: 0; list-style: none; }
+.osn-result-list summary { cursor: pointer; padding: .55rem; border-bottom: 1px solid #d8c9bd; }
+.osn-workbench .osn-scratchpad button,
+.osn-workbench .osn-scratchpad select { border-color: #d8c9bd; color: #292522; background: #fffdf8; }
+.osn-workbench .osn-scratchpad button:hover,
+.osn-workbench .osn-scratchpad button[aria-pressed="true"] { border-color: #822d38; background: #f5e4e6; }
+.osn-workbench .osn-scratch-surface { border-color: #d8c9bd; background: #fffdf8; }
+.osn-workbench .osn-scratch-surface pattern path { stroke: #e8cdc9; }
+.osn-calculator-inputs { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: .4rem; }
+.osn-calculator-inputs input, .osn-calculator-inputs select { min-width: 0; width: 100%; border: 1px solid #b59b93; border-radius: 4px; background: #fffdf8; padding: .45rem; }
+.osn-learning-tools output { margin-inline-start: .8rem; }

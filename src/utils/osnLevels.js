@@ -100,6 +100,7 @@ export function recordQuestionResult(questionId, correct, needsHelp = false) {
       ...old,
       done: Boolean(old.done || correct),
       review: !correct || needsHelp,
+      reviewAfter: correct && needsHelp ? Date.now() + 86_400_000 : null,
       errors: (old.errors ?? 0) + Number(!correct),
     },
   };
