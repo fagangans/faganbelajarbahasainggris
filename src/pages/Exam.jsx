@@ -3,7 +3,7 @@ import { useRef, useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import useGameStore from '../store/useGameStore';
 import guide from '../data/exams/sourceGuide.js';
-import { curriculum, exercise, originalFeedback, programs, skills, stages } from '../data/exams/curriculum.js';
+import { curriculum, evaluationSet, exercise, originalFeedback, programs, skills, stages } from '../data/exams/curriculum.js';
 import { listeningScripts } from '../data/exams/ieltsExpansion.js';
 import { readingVariant, satVariant } from '../data/exams/expansion.js';
 import { addAttempt, answerCorrect, getReview, mastery, progressKey, readProgress, reviewAttempt, saveProgress } from '../data/exams/progress.js';
@@ -182,29 +182,33 @@ function Review({ program, mode, progress, update }) {
   const entries = Object.values(progress.reviews).filter((entry) => !entry.mastered).map((entry) => getReview(entry))
     .filter((entry) => program === 'sat' || entry.session.endsWith(mode))
     .sort((a,b) => a.due-b.due);
-  const available = entries.find((item) => item.ready && !item.skill.startsWith('IL'));
+  const available = entries.find((item) => item.ready);
   const [attempted, setAttempted] = useState(null);
   const [pendingReason, setPendingReason] = useState(null);
   const selected = attempted ?? available;
   const reviewVersion = selected && [...selected.item].reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) % 997, 0)*10+selected.version;
-  const selectedVariant = selected && (program === 'sat' ? satVariant(selected.skill,reviewVersion) : readingVariant(reviewVersion,selected.skill));
+  const audio=selected?.skill.startsWith('IL') ? 'LX'+selected.skill.at(-1) : null;
+  const audioId=audio && audio+'-'+((selected.version-1+Number(selected.item.split('-').at(-1).slice(-1)))%4+1);
+  const selectedVariant = audioId ? {...exercise(audioId),...originalFeedback(audioId)} : selected && (program === 'sat' ? satVariant(selected.skill,reviewVersion) : readingVariant(reviewVersion,selected.skill));
   return <>
     <p>Uji ulang pada hari ke-1, 3, 7, dan 14. Siklus dimulai kembali saat jawaban meleset.</p>
     {entries.length > 0 && <ul>{entries.map((entry) => <li key={entry.item}>
       {entry.item} · {entry.ready ? 'Jatuh tempo' : dateLabel(entry.due)} · Tenggat pertama {dateLabel(getReview({...entry, started:entry.originalStarted, step:0}).due)}
-      {entry.skill.startsWith('IL') && ' · Gunakan paket Listening sejenis pada peta.'}
+
     </li>)}</ul>}
+    {audio && <Listening audio={audio} week={8} key={audioId} />}
     {selectedVariant ? <Question key={selectedVariant.id} item={selectedVariant} suppliedFeedback={selectedVariant} mode="review" review
       onRecord={(result) => {
         setAttempted(selected);
         if (result.correct && !result.unsure) setPendingReason(result);
         else update((state) => reviewAttempt(state, selected.item, false, '',result.at));
       }} /> : !entries.length && <p>Belum ada kesalahan atau tebakan yang perlu diulang.</p>}
+    {attempted && !pendingReason && <button type="button" className="exam-secondary" onClick={()=>setAttempted(null)}>Lihat jadwal berikutnya</button>}
     {pendingReason && <div className="exam-actions">
       <p>Apakah alasan yang kamu tulis sesuai dengan pembahasan?</p>
       {[true,false].map((matches) => <button key={String(matches)} type="button" className="exam-secondary" onClick={() => {
         update((state) => reviewAttempt(state, attempted.item, true, matches ? pendingReason.reason : '',pendingReason.at));
-        setPendingReason(null);
+        setPendingReason(null);setAttempted(null);
       }}>{matches ? 'Alasan sesuai' : 'Alasan perlu dilatih'}</button>)}
     </div>}
   </>;
@@ -216,7 +220,7 @@ function ExamProgram({ program, user }) {
   const [progress, setProgress] = useState(() => readProgress(localStorage,key));
   const [storageWarning, setStorageWarning] = useState(false);
   const weeks = curriculum[program];
-  const active = weeks.flatMap((week) => week.sessions).find((session) => session.id === params.get('sesi'));
+  const active = evaluationSet(weeks.flatMap((week) => week.sessions).find((session) => session.id === params.get('sesi')), progress);
   const stage = active ? progress.cursor[active.id]?.stage ?? 0 : 0;
   const itemIndex = active ? progress.cursor[active.id]?.item ?? 0 : 0;
   const section = useRef(null);
@@ -235,12 +239,13 @@ function ExamProgram({ program, user }) {
   }
 
   function move(stageNumber,item = Math.min(Math.max(stageNumber-2,0), Math.max(active.exercises.length-1,0))) {
-    update((state) => ({ ...state, cursor:{ ...state.cursor, [active.id]:{ stage:stageNumber, item } } }));
+    update((state) => ({ ...state, cursor:{ ...state.cursor, [active.id]:{ stage:stageNumber, item, evaluation:active.evaluation } } }));
     requestAnimationFrame(() => section.current?.focus());
   }
 
   const items = active?.exercises ?? [];
-  const currentItem = exercise(items[itemIndex]);
+  const adapted=active?.evaluation?.length ? active.original[itemIndex] : null;
+  const currentItem = adapted ? {id:adapted.id,question:adapted.question,skill:adapted.skill,options:adapted.options,original:true} : exercise(items[itemIndex]);
   const firstAttempt = currentItem && active ? progress.attempts[`${active.id}:${currentItem.id}`] : undefined;
   const revisionKey = currentItem && active ? `${active.id}:${currentItem.id}` : '';
   const matching = active ? Object.values(progress.attempts).filter((attempt) => attempt.session === active.id) : [];
@@ -301,7 +306,7 @@ function ExamProgram({ program, user }) {
         {objectiveStages.has(stage) && currentItem && <>
           <p className="exam-kicker">Soal {itemIndex+1} dari {items.length} · {currentItem.original ? 'Latihan orisinal' : 'Bank awal'}</p>
           {stage === 2 && <details><summary>Petunjuk</summary><p>{skills[currentItem.skill]?.concept ?? active.goal}</p></details>}
-          <Question key={`${active.id}-${currentItem.id}`} item={currentItem} week={active.week} prior={firstAttempt}
+          <Question key={`${active.id}-${currentItem.id}`} item={currentItem} suppliedFeedback={adapted} week={active.week} prior={firstAttempt}
             mode={stage === 4 ? 'timed' : stage === 2 ? 'guided' : 'independent'}
             revision={progress.revisions[revisionKey]}
             onRecord={(result) => update((state) => addAttempt(state,{...result, session:active.id}))}

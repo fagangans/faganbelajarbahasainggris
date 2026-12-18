@@ -16,6 +16,7 @@ import { AuthProvider, useAuth } from './hooks/useAuth';
 import { loadCloudProgress, mergeProgress } from './lib/syncProgress';
 import { getXpTheme } from './lib/xpTheme';
 
+const Exam = lazy(() => import("./pages/Exam"));
 const Osn = lazy(() => import('./pages/Osn'));
 const OsnLevel = lazy(() => import('./pages/OsnLevel'));
 
@@ -41,6 +42,7 @@ function AppContent() {
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<Navigate to="/english" replace />} />
             <Route path="/english" element={<Home />} />
+            {["sat","ielts"].map(program => <Route key={program} path={`/${program}`} element={<Suspense fallback={<p role="status">Memuat materi…</p>}><Exam key={program} program={program} /></Suspense>} />)}
             <Route path="/osn" element={<Suspense fallback={<p className="p-8" role="status">Memuat Matematika OSN…</p>}><Osn /></Suspense>} />
             <Route path="/osn/level/:levelId" element={<Suspense fallback={<p className="p-8" role="status">Memuat materi…</p>}><OsnLevel /></Suspense>} />
             <Route path="/osn/level/:levelId/exercise" element={<Suspense fallback={<p className="p-8" role="status">Memuat latihan…</p>}><OsnLevel screen="exercise" /></Suspense>} />

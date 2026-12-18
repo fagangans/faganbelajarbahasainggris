@@ -3,9 +3,9 @@
 | Hlm. | Materi | Lokasi | Uji | Status | Kekurangan |
 | --- | --- | --- | --- | --- | --- |
 | 01 | SAT & IELTS Academic | `curriculum.js / progress.js / Exam.jsx` | 56 sesi, prasyarat, durasi, penyimpanan dan siklus | PARTIAL | Pengantar diterapkan sebagai panduan dan fungsi. Halaman sampul tidak ditampilkan. |
-| 02 | Urutan belajar delapan minggu | `curriculum.js / progress.js / Exam.jsx` | 56 sesi, prasyarat, durasi, penyimpanan dan siklus | PARTIAL | Peta delapan minggu tersedia. Paket evaluasi minggu 8 belum dipilih adaptif dari hasil tiap pelajar. |
+| 02 | Urutan belajar delapan minggu | `curriculum.js / progress.js / Exam.jsx` | 56 sesi, prasyarat, durasi, penyimpanan dan siklus | PARTIAL | Peta delapan minggu tersedia. Adaptasi SAT sudah diuji dengan data buatan, IELTS masih tetap. |
 | 03 | Satu sesi, 45 menit | `curriculum.js / progress.js / Exam.jsx` | 56 sesi, prasyarat, durasi, penyimpanan dan siklus | VERIFIED | Alokasi tersalin dan durasi teruji sebagai metadata. |
-| 04 | Kapan naik tahap? | `curriculum.js / progress.js / Exam.jsx` | 56 sesi, prasyarat, durasi, penyimpanan dan siklus | PARTIAL | Alasan varian dinilai sendiri. Pengulangan otomatis varian Listening belum tersedia. |
+| 04 | Kapan naik tahap? | `curriculum.js / progress.js / Exam.jsx` | 56 sesi, prasyarat, durasi, penyimpanan dan siklus | PARTIAL | Alasan varian dinilai sendiri. Rotasi Listening tersedia dengan paket terbatas dan belum diuji saat jatuh tempo. |
 | 05 | Makna, bukti dan struktur | `sourceGuide.js / curriculum.js` | Referensi 29 keterampilan SAT dan panduan IELTS | IMPLEMENTED | Deskripsi sumber tersedia di data. Panel konsep memakai ringkasan keterampilan sesi. |
 | 06 | Menulis dan menyunting | `sourceGuide.js / curriculum.js` | Referensi 29 keterampilan SAT dan panduan IELTS | IMPLEMENTED | Deskripsi sumber tersedia di data. Panel konsep memakai ringkasan keterampilan sesi. |
 | 07 | Algebra | `sourceGuide.js / curriculum.js` | Referensi 29 keterampilan SAT dan panduan IELTS | IMPLEMENTED | Deskripsi sumber tersedia di data. Panel konsep memakai ringkasan keterampilan sesi. |

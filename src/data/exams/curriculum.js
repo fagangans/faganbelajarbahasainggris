@@ -171,3 +171,31 @@ export function originalFeedback(id) {
   const item = originals[id];
   return item ? { answers:item.answers, why:item.why } : expansion[id]?.feedback;
 }
+
+// Rank only observed skills. Keep the selected set stable once a learner starts it.
+export function evaluationSet(session, progress) {
+  if(session?.week!==8 || !session.id.startsWith('sat-'))return session
+  const prior=progress.cursor[session.id]?.evaluation
+  const stats={}
+  for(const a of Object.values(progress.attempts)){
+    if(!/^sat-[1-7]-/.test(a.session) || !skills[a.skill])continue
+    const row=stats[a.skill]??={right:0,n:0}
+    row.n++
+    if(a.correct&&!a.unsure)row.right++
+  }
+  const select=(prefix)=>{
+    const eligible=Object.keys(stats).filter(k=>k.startsWith(prefix)&&stats[k].n>=2)
+      .sort((a,b)=>stats[a].right/stats[a].n-stats[b].right/stats[b].n || a.localeCompare(b))
+    return eligible.length>=3?[eligible[0],eligible[1],eligible.at(-1)]:null
+  }
+  const verbal=select('R'), math=select('M')
+  const mixed=session.mode==='mixed'
+  const topics=prior??(mixed?(verbal&&math?[...verbal,...math]:[]):(session.mode==='math'?math:verbal)??[])
+  if(!topics.length)return {...session,evaluation:[],goal:session.goal+' Belum cukup bukti untuk memilih tiga topik. Gunakan set dasar ini.'}
+  const original=session.exercises.map((_,i)=>{
+    const index=i%3+(mixed&&i>=6?3:0)
+    return satVariant(topics[index],801+['verbal','math','mixed'].indexOf(session.mode)*30+i)
+  })
+  return {...session,topics,evaluation:topics,original,exercises:original.map(o=>o.id),
+    goal:'Untuk setiap bidang, latih dua topik dengan akurasi terendah dan satu dengan akurasi tertinggi dari minggu 1–7. '+session.goal}
+}

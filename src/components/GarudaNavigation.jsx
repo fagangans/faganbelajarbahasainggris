@@ -6,6 +6,8 @@ const links = [
   { path: '/english', label: 'Bahasa Inggris' },
   { path: '/lessons', label: 'Unit belajar' },
   { path: '/osn', label: 'Matematika OSN' },
+  { path: '/sat', label: 'Digital SAT' },
+  { path: '/ielts', label: 'IELTS Academic' },
   { path: '/shop', label: 'Toko' },
   { path: '/leaderboard', label: 'Peringkat' },
   { path: '/profile', label: 'Profil' },

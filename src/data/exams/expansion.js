@@ -70,7 +70,7 @@ export function satVariant(skill, version) {
   const verbalContext = settings[settingsIndex].map((text, index) => cycle === 1 ? text : index === 0 ? `${text} in district ${cycle}` : text);
   const [question, right, ...rest] = verbal[skill]
     ? verbal[skill](...verbalContext)
-    : math[skill](version + (skill === 'M04' ? 7 : 6));
+    : math[skill]((skill === 'M14' ? version % 47 : version) + (skill === 'M04' ? 7 : 6));
   const choices = Array.isArray(right) ? right : [right, ...rest.slice(0, 3)];
   const shift = version % choices.length;
   const options = Object.fromEntries(choices.map((_, index) => ['ABCD'[index], String(choices[(index + shift) % choices.length])]));
@@ -110,11 +110,11 @@ const readings = [
 export function readingVariant(version, skill){
   const week=Math.floor(version/30), i=version%30
   const index=week===1?i:3+(week-2)*3+Math.floor(i/3)
-  const [base,heading,distractor,claim,truth,noun,count,reason]=readings[index%readings.length]
+  const [base,heading,distractor,claim,truth,noun,count,reason]=readings[(index%readings.length+readings.length)%readings.length]
   let options,question,why,answer
   if(skill==='IR1'){
     const choices=[heading,distractor,'A comparison of annual budgets','The origins of a national law']
-    const shift=(index+week)%4
+    const shift=(index+week+4)%4
     options=Object.fromEntries(choices.map((v,j)=>['ABCD'[(j+shift)%4],v]))
     answer='ABCD'[shift]
     question='Which heading best covers this paragraph?'
